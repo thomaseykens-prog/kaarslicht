@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Je geliefde bij kaarslicht</title>
+<style>
+  :root { --tekst:#1f1d1b; --zacht:#6f6a64; --lijn:#e6e1da; --accent:#b7791f; --vlak:#faf8f5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--tekst); background:#fff; line-height:1.6; font-size:17px; }
+  .breed { max-width:880px; margin:0 auto; padding:0 22px; }
+  nav { border-bottom:1px solid var(--lijn); }
+  nav .breed { display:flex; justify-content:space-between; align-items:center; height:64px; }
+  nav b { font-family:Georgia,serif; font-weight:normal; font-size:1.2rem; }
+  nav a { color:var(--tekst); text-decoration:none; margin-left:22px; font-size:.95rem; }
+  h1 { font-family:Georgia,serif; font-weight:normal; font-size:clamp(2rem,5vw,2.9rem); line-height:1.2; margin:56px 0 14px; text-align:center; }
+  .intro { text-align:center; color:var(--zacht); max-width:560px; margin:0 auto 34px; font-size:1.1rem; }
+  h2 { font-family:Georgia,serif; font-weight:normal; font-size:1.6rem; margin:72px 0 22px; text-align:center; }
+  .knop, .kies { display:inline-block; background:var(--tekst); color:#fff; text-decoration:none; padding:13px 26px; border-radius:8px; font-weight:600; font-size:1rem; border:0; cursor:pointer; font-family:inherit; }
+  .knop.licht, .schakel { background:#fff; color:var(--tekst); border:1px solid var(--tekst); padding:12px 26px; border-radius:8px; font-weight:600; font-size:1rem; cursor:pointer; font-family:inherit; }
+  .kies input { display:none; }
+  .probeer { border:1px solid var(--lijn); border-radius:14px; padding:22px; background:var(--vlak); }
+  .rij { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; justify-content:center; margin-bottom:16px; }
+  .rij label.veld { display:flex; flex-direction:column; font-size:.85rem; color:var(--zacht); gap:4px; }
+  .rij input[type=text], .rij select { padding:10px 12px; border:1px solid #cfc8be; border-radius:8px; font-size:1rem; min-width:150px; font-family:inherit; background:#fff; }
+  .podium { background:#14110f; border-radius:10px; padding:20px; text-align:center; transition:background .3s; }
+  .podium.uit { background:#e8e4de; }
+  #doek { touch-action:none; cursor:grab; max-width:100%; max-height:66vh; border-radius:3px; box-shadow:0 0 44px rgba(255,190,90,.3); }
+  .podium.uit #doek { box-shadow:0 3px 14px rgba(0,0,0,.2); }
+  .klein { font-size:.88rem; color:var(--zacht); text-align:center; margin:12px 0 0; }
+  .stappen { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:26px; }
+  .stap b { display:block; color:var(--accent); font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; margin-bottom:4px; }
+  .stap strong { display:block; font-size:1.05rem; margin-bottom:4px; }
+  .stap { color:var(--zacht); }
+  .stap strong { color:var(--tekst); }
+  table { width:100%; border-collapse:collapse; }
+  td { padding:15px 4px; border-bottom:1px solid var(--lijn); vertical-align:top; }
+  td small { display:block; color:var(--zacht); }
+  td:last-child { text-align:right; font-weight:600; white-space:nowrap; }
+  details { border-bottom:1px solid var(--lijn); padding:14px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { color:var(--zacht); margin:8px 0 0; }
+  .let-op { margin-top:22px; padding:14px 16px; border:1px solid #e3b7ae; background:#fdf4f2; border-radius:8px; font-size:.95rem; }
+  .bestel { text-align:center; background:var(--vlak); border:1px solid var(--lijn); border-radius:14px; padding:40px 22px; margin-top:72px; }
+  .bestel h2 { margin-top:0; }
+  .bestel p { color:var(--zacht); max-width:480px; margin:0 auto 22px; }
+  footer { text-align:center; color:var(--zacht); font-size:.88rem; padding:40px 22px; }
+  .luxe { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:22px; }
+  .luxe figure { margin:0; border:1px solid var(--lijn); border-radius:12px; overflow:hidden; }
+  .luxe img { width:100%; display:block; }
+  .luxe figcaption { padding:14px 16px; color:var(--zacht); font-size:.95rem; }
+  .luxe figcaption strong { display:block; color:var(--tekst); }
+</style>
+</head>
+<body>
+
+<nav><div class="breed"><b>Je geliefde bij kaarslicht</b><span><a href="#prijzen">Prijzen</a><a href="#bestellen">Bestellen</a></span></div></nav>
+
+<div class="breed">
+
+  <h1>Een dierbare foto,<br>zichtbaar in het licht</h1>
+  <p class="intro">Een lithofaan is een wit plaatje dat een foto toont zodra er een lichtje achter staat. Kies hieronder een foto en bekijk meteen het resultaat.</p>
+
+  <div class="probeer" id="probeer">
+    <div class="rij">
+      <label class="kies"><input type="file" id="foto" accept="image/*">Kies een foto</label>
+      <button class="schakel" id="licht" type="button">Licht uit</button>
+    </div>
+    <div class="rij">
+      <label class="veld">Vorm
+        <select id="vorm">
+          <option value="1">Vierkant (10 x 10 cm)</option>
+          <option value="0.72">Staand (13 x 18 cm)</option>
+          <option value="1.39">Liggend (18 x 13 cm)</option>
+        </select>
+      </label>
+      <label class="veld">Symbool
+        <select id="sym"><option value="">Geen</option><option value="vlinder">Vlinder</option><option value="hart">Hartje</option><option value="ster">Ster</option></select>
+      </label>
+      <label class="veld">Naam of tekst<input type="text" id="t1" maxlength="30" placeholder="bv. een naam"></label>
+      <label class="veld">Tweede regel<input type="text" id="t2" maxlength="40" placeholder="bv. 1950 – 2024"></label>
+    </div>
+    <div class="rij" id="zoomrij" style="display:none"><label class="veld">Inzoomen<input type="range" id="zoom" min="1" max="3" step="0.02" value="1" style="width:240px"></label><span class="klein" style="margin:0 0 6px">Sleep de foto om ze te verschuiven</span></div>
+    <div class="podium" id="podium"><canvas id="doek" width="800" height="800"></canvas></div>
+    <p class="klein">Je foto blijft op je eigen toestel, er wordt niets doorgestuurd. Dit is een benadering: het echte ontwerp werk ik met de hand bij.</p>
+  </div>
+
+  <h2>Zo werkt het</h2>
+  <div class="stappen">
+    <div class="stap"><b>Stap 1</b><strong>Je stuurt een foto</strong>Met eventueel een naam, datums of een gedichtje.</div>
+    <div class="stap"><b>Stap 2</b><strong>Je krijgt een voorbeeld</strong>Pas als jij tevreden bent, print ik hem.</div>
+    <div class="stap"><b>Stap 3</b><strong>Ophalen of brengen</strong>Zet er een LED-lichtje achter en de foto licht op.</div>
+  </div>
+
+  <h2 id="prijzen">Prijzen</h2>
+  <table>
+    <tr><td>Klein, 10 x 10 cm<small>voor binnen</small></td><td>€ 15</td></tr>
+    <tr><td>Groot, 13 x 18 cm<small>voor binnen</small></td><td>€ 20</td></tr>
+    <tr><td>Voor buiten<small>weerbestendig materiaal, voor terras, raam of tuin</small></td><td>€ 25</td></tr>
+    <tr><td>Luxe<small>met voet of kastje, ingebouwd LED-licht (USB) en doosje</small></td><td>€ 45 – 50</td></tr>
+    <tr><td>Extra<small>tekst of gedicht, een symbool, een andere maat</small></td><td>+ € 5</td></tr>
+  </table>
+
+  <h2>De luxe versie</h2>
+  <div class="luxe">
+    <figure><img src="beelden/luxe-voet.jpg" alt="Lithofaan op een voet met ingebouwd licht"><figcaption><strong>Op een voet</strong>De foto staat in een voet met ingebouwd LED-licht. Stekker erin en hij licht op.</figcaption></figure>
+    <figure><img src="beelden/luxe-kastje.jpg" alt="Lithofaan in een kastje met ingebouwd licht"><figcaption><strong>In een kastje</strong>De foto zit als een venster in een kastje, het licht zit binnenin.</figcaption></figure>
+  </div>
+  <p class="klein">Kleur naar keuze, met een naam, een symbool of je eigen tekst in de voorkant.</p>
+
+  <h2>Veelgestelde vragen</h2>
+  <details><summary>Welke foto werkt het best?</summary><p>Een scherpe foto waarop het gezicht goed zichtbaar is. Een foto van je gsm is meestal prima. Stuur liefst het origineel en geen screenshot. Is de foto wat donker, dan kan ik dat vaak oplossen.</p></details>
+  <details><summary>Hoe lang duurt het?</summary><p>Meestal een paar dagen. Je krijgt eerst het voorbeeld, daarna duurt het printen 4 tot 6 uur.</p></details>
+  <details><summary>Welk lichtje gebruik ik?</summary><p>Een LED-waxinelichtje of een klein LED-lampje achter het plaatje. Bij de luxe versie zit het licht ingebouwd.</p></details>
+  <div class="let-op"><b>Let op:</b> gebruik nooit een echte kaars. Het plaatje is van kunststof en kan smelten. Een LED-kaarsje geeft hetzelfde warme licht.</div>
+
+  <div class="bestel" id="bestellen">
+    <h2>Bestellen</h2>
+    <p>Vul het formulier in en stuur je foto mee. Ik neem contact met je op met een voorbeeld.</p>
+    <!-- TALLY: hier komt de link van het Tally-formulier -->
+    <a class="knop" href="#" id="tally-link">Naar het bestelformulier</a>
+  </div>
+
+</div>
+<footer>Je geliefde bij kaarslicht · met zorg gemaakt</footer>
+<script>
+(function () {
+  var doek = document.getElementById('doek'), ctx = doek.getContext('2d');
+  var beeld = null, aan = true, B = 900, zoom = 1, ox = 0, oy = 0, vak = null;
+  var el = function (id) { return document.getElementById(id); };
+
+  function symbool(soort, cx, cy, r) {                      // eigen getekende symbolen, r = halve hoogte
+    ctx.save(); ctx.translate(cx, cy); ctx.fillStyle = '#000'; ctx.beginPath();
+    if (soort === 'hart') {
+      ctx.moveTo(0, r * 0.9); ctx.bezierCurveTo(-r * 1.5, -r * 0.1, -r * 0.7, -r * 1.2, 0, -r * 0.45);
+      ctx.bezierCurveTo(r * 0.7, -r * 1.2, r * 1.5, -r * 0.1, 0, r * 0.9);
+    } else if (soort === 'ster') {
+      for (var i = 0; i < 10; i++) { var h = Math.PI * i / 5 - Math.PI / 2, rr = i % 2 ? r * 0.42 : r;
+        ctx[i ? 'lineTo' : 'moveTo'](Math.cos(h) * rr, Math.sin(h) * rr); }
+      ctx.closePath();
+    } else if (soort === 'vlinder') {
+      [-1, 1].forEach(function (k) {
+        ctx.moveTo(0, -r * 0.15);                           // bovenvleugel
+        ctx.bezierCurveTo(k * r * 0.5, -r * 1.25, k * r * 1.55, -r * 1.05, k * r * 1.25, -r * 0.2);
+        ctx.bezierCurveTo(k * r * 1.1, r * 0.1, k * r * 0.4, r * 0.1, 0, r * 0.05);
+        ctx.moveTo(0, r * 0.05);                            // ondervleugel
+        ctx.bezierCurveTo(k * r * 0.5, r * 0.1, k * r * 1.1, r * 0.25, k * r * 0.85, r * 0.75);
+        ctx.bezierCurveTo(k * r * 0.6, r * 1.1, k * r * 0.15, r * 0.7, 0, r * 0.3);
+      });
+      ctx.fill(); ctx.beginPath(); ctx.ellipse(0, r * 0.05, r * 0.09, r * 0.6, 0, 0, 7);
+      ctx.fill(); ctx.beginPath(); ctx.lineWidth = r * 0.05; ctx.strokeStyle = '#000';
+      ctx.moveTo(0, -r * 0.5); ctx.quadraticCurveTo(-r * 0.15, -r * 0.9, -r * 0.35, -r * 1.0);
+      ctx.moveTo(0, -r * 0.5); ctx.quadraticCurveTo(r * 0.15, -r * 0.9, r * 0.35, -r * 1.0); ctx.stroke(); ctx.beginPath();
+    }
+    ctx.fill(); ctx.restore();
+  }
+
+  function teken() {
+    var verh = parseFloat(el('vorm').value);                // breedte / hoogte van de foto
+    var t1 = el('t1').value.trim(), t2 = el('t2').value.trim(), sym = el('sym').value;
+    var rand = Math.round(B * 0.03);
+    var fw = B - 2 * rand, fh = Math.round(fw / verh);
+    var band = (t1 || t2 || sym) ? Math.round(B * (t2 && t1 ? 0.19 : 0.13)) : 0;
+    var H = rand + fh + (band ? band + Math.round(rand * 0.4) : 0) + Math.round(rand * 1.8);
+    doek.width = B; doek.height = H; vak = { fw: fw, fh: fh };
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, B, H);        // kader = dik = donker
+    if (beeld) {
+      var s = Math.max(fw / beeld.width, fh / beeld.height) * zoom;   // vullen, bijsnijden, verschuiven
+      var bw = fw / s, bh = fh / s;
+      var sx = (beeld.width - bw) / 2 * (1 - ox), sy = (beeld.height - bh) / 2 * (1 - oy);
+      ctx.filter = 'grayscale(1)';
+      ctx.drawImage(beeld, sx, sy, bw, bh, rand, rand, fw, fh);
+      ctx.filter = 'none';
+    } else {
+      ctx.fillStyle = '#6a6a6a'; ctx.fillRect(rand, rand, fw, fh);
+      ctx.fillStyle = '#e6e6e6'; ctx.font = Math.round(B * 0.042) + 'px Georgia'; ctx.textAlign = 'center';
+      ctx.fillText('Kies een foto om te beginnen', B / 2, rand + fh / 2);
+    }
+    if (band) {
+      var y0 = rand + fh + Math.round(rand * 0.4), tekst = t1 || t2;
+      ctx.fillStyle = '#fff'; ctx.fillRect(rand, y0, fw, band);
+      var sr = band * 0.3, tx = B / 2, tb = fw * 0.94;
+      if (sym) { if (tekst) { symbool(sym, rand + band * 0.62, y0 + band / 2, sr); tx = B / 2 + band * 0.45; tb = fw - band * 1.5; }
+                 else symbool(sym, B / 2, y0 + band / 2, sr * 1.15); }
+      ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      var een = !(t1 && t2);
+      ctx.font = Math.round(B * 0.058) + 'px Georgia';
+      if (t1) ctx.fillText(t1, tx, y0 + band * (een ? 0.5 : 0.36), tb);
+      ctx.font = 'italic ' + Math.round(B * 0.038) + 'px Georgia';
+      if (t2) ctx.fillText(t2, tx, y0 + band * (een ? 0.5 : 0.74), tb);
+    }
+    // contrast van het fotodeel oprekken (2 % donkerste/lichtste weg), dan omzetten naar licht door kunststof
+    var d = ctx.getImageData(0, 0, B, H), p = d.data, lo = 0, hi = 255, i, x, y;
+    if (beeld) {
+      var hist = new Array(256).fill(0), n = 0;
+      for (y = rand; y < rand + fh; y += 3) for (x = rand; x < rand + fw; x += 3) { hist[p[(y * B + x) * 4]]++; n++; }
+      var som = 0; for (lo = 0; lo < 255; lo++) { som += hist[lo]; if (som > n * 0.02) break; }
+      som = 0; for (hi = 255; hi > 0; hi--) { som += hist[hi]; if (som > n * 0.02) break; }
+    }
+    var bereik = Math.max(1, hi - lo);
+    for (y = 0; y < H; y++) for (x = 0; x < B; x++) {
+      i = (y * B + x) * 4;
+      var a = p[i] / 255;
+      if (beeld && x >= rand && x < rand + fw && y >= rand && y < rand + fh) a = Math.pow(Math.min(1, Math.max(0, (p[i] - lo) / bereik)), 0.85);
+      if (aan) { var l = Math.exp(-(1 - a) * 2.4 * 1.1); p[i] = 255 * l; p[i + 1] = 214 * l; p[i + 2] = 160 * l; }
+      else { var w = 240 - a * 22; p[i] = w; p[i + 1] = w; p[i + 2] = w - 4; }
+    }
+    ctx.putImageData(d, 0, 0);
+  }
+
+  function laad(bron) {
+    var im = new Image();
+    im.onload = function () {                                // grote foto's verkleinen (sneller op de gsm)
+      var m = 1400 / Math.max(im.width, im.height);
+      if (m < 1) { var c = document.createElement('canvas'); c.width = im.width * m; c.height = im.height * m;
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); beeld = c; } else beeld = im;
+      zoom = 1; ox = 0; oy = 0; el('zoom').value = 1; el('zoomrij').style.display = 'flex'; teken();
+    };
+    im.src = bron;
+  }
+  el('foto').addEventListener('change', function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    var r = new FileReader(); r.onload = function () { laad(r.result); }; r.readAsDataURL(f);
+  });
+  ['vorm', 't1', 't2', 'sym'].forEach(function (id) { el(id).addEventListener('input', teken); });
+  el('zoom').addEventListener('input', function () { zoom = parseFloat(this.value); teken(); });
+  el('licht').addEventListener('click', function () {
+    aan = !aan; this.textContent = aan ? 'Licht uit' : 'Licht aan';
+    el('podium').classList.toggle('uit', !aan); teken();
+  });
+  // foto verslepen om de uitsnede te kiezen
+  var sleep = null;
+  doek.addEventListener('pointerdown', function (e) { if (!beeld) return; sleep = { x: e.clientX, y: e.clientY, ox: ox, oy: oy }; doek.setPointerCapture(e.pointerId); });
+  doek.addEventListener('pointermove', function (e) {
+    if (!sleep) return;
+    var k = 2.2 / doek.getBoundingClientRect().width;
+    ox = Math.max(-1, Math.min(1, sleep.ox + (e.clientX - sleep.x) * k));
+    oy = Math.max(-1, Math.min(1, sleep.oy + (e.clientY - sleep.y) * k)); teken();
+  });
+  ['pointerup', 'pointercancel'].forEach(function (n) { doek.addEventListener(n, function () { sleep = null; }); });
+
+  var q = new URLSearchParams(location.search);             // ?demo toont het kat-voorbeeld (ook om te testen)
+  if (q.has('demo')) { el('t1').value = q.get('t1') || ''; el('t2').value = q.get('t2') || ''; if (q.get('vorm')) el('vorm').value = q.get('vorm');
+    if (q.get('sym')) el('sym').value = q.get('sym');
+    if (q.get('licht') === 'uit') { aan = false; el('licht').textContent = 'Licht aan'; el('podium').classList.add('uit'); }
+    laad('beelden/demo.jpg'); } else teken();
+})();
+</script>
+</body>
+</html>
