@@ -276,7 +276,8 @@
   <table>
     <tr><td>Je lithofaan<small>10 x 10 cm of 13 x 18 cm, staand of liggend</small></td><td>€ 15</td></tr>
     <tr><td>Tekst<small>een naam met een regel, of een gedicht</small></td><td>+ € 5</td></tr>
-    <tr><td>Symbool<small>vlinder, hartje, ster, kruisje, pootje of bloem</small></td><td>+ € 5</td></tr>
+    <tr><td>Symbool zonder tekst<small>vlinder, hartje, ster, kruisje, pootje of bloem</small></td><td>+ € 5</td></tr>
+    <tr><td>Symbool bij een tekst<small>neem je tekst, dan is het symbool gratis</small></td><td>gratis</td></tr>
     <tr><td>Eigen symbool<small>je eigen tekening of logo</small></td><td>gratis</td></tr>
     <tr><td>Voor buiten<small>weerbestendig materiaal, voor terras, raam of tuin</small></td><td>+ € 5</td></tr>
     <tr><td>Op maat<small>je kiest zelf breedte en hoogte, binnen 13 x 18 cm</small></td><td>+ € 5</td></tr>
@@ -523,7 +524,7 @@
     if (groter) r.push(['Groter dan 13 x 18 cm', groter]);
     if (s.plek === 'buiten') r.push(['Voor buiten', 5]);
     if (s.tekst !== 'geen') r.push([s.tekst === 'gedicht' ? 'Gedicht' : 'Naam + regel', 5]);
-    if (s.sym) r.push([s.sym === 'eigen' ? 'Eigen symbool' : 'Symbool: ' + SYM[s.sym].toLowerCase(), s.sym === 'eigen' ? 0 : 5]);
+    if (s.sym) r.push([s.sym === 'eigen' ? 'Eigen symbool' : 'Symbool: ' + SYM[s.sym].toLowerCase(), s.sym === 'eigen' || s.tekst !== 'geen' ? 0 : 5]);   // symbool is gratis bij tekst (Thomas 24/12)
     if (s.luxe) r.push(['Luxe: ' + (s.luxe === 'voet' ? 'op een voet' : 'in een kastje') + ', ' + s.kleur, 30]);
     var stuk = r.reduce(function (a, x) { return a + x[1]; }, 0), extra = Math.round(stuk * 0.8);
     if (s.aantal > 1) r.push([(s.aantal - 1) + ' extra ' + (s.aantal > 2 ? 'stuks' : 'stuk') + ' (elk € ' + extra + ', 20 % korting)', (s.aantal - 1) * extra]);
