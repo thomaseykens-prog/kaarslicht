@@ -597,7 +597,8 @@
 
   el('bestel').addEventListener('click', function () {
     var s = toon(staat()), m = el('melding');
-    var q = new URLSearchParams({ maat: s.maatnaam, aantal: String(s.aantal) + (s.voorbeeld ? ' (mag als voorbeeld, 10 % korting)' : ''), plek: s.plek, tekst: s.tekst === 'naam' ? [s.t1, s.t2].filter(Boolean).join(' / ') : s.regels.join(' / '),
+    var q = new URLSearchParams({ maat: s.maatnaam, aantal: String(s.aantal), voorbeeld: s.voorbeeld ? 'ja, mag als voorbeeld op de site (10 % korting)' : '',
+      uitsnede: beeld ? 'zoom=' + zoom.toFixed(2) + ' x=' + ox.toFixed(3) + ' y=' + oy.toFixed(3) + ' verh=' + s.verh.toFixed(4) : '', plek: s.plek, tekst: s.tekst === 'naam' ? [s.t1, s.t2].filter(Boolean).join(' / ') : s.regels.join(' / '),
       lettertype: s.tekst === 'geen' ? '' : s.letter, symbool: s.sym ? SYM[s.sym] + (s.sym === 'eigen' ? ', zie upload' : '') + (s.symplek === 'foto' ? ' (in de foto)' : ' (bij de tekst)') : '',
       luxe: s.luxe ? s.luxe + ', ' + s.kleur + (s.luxenaam ? ', tekst: ' + s.luxenaam : '') : '', totaal: '€ ' + s.totaal });
     var doel = TALLY + '?' + q.toString();
