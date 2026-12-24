@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Luxe kastje: schets</title>
+<style>
+ body{margin:0;background:#110e0c;color:#f4ecdf;font-family:system-ui,"Segoe UI",Roboto,sans-serif;line-height:1.55;font-size:17px}
+ main{max-width:820px;margin:0 auto;padding:22px}
+ h1{font-family:Georgia,serif;font-weight:normal;font-size:1.9rem;margin:18px 0 6px} h2{font-family:Georgia,serif;font-weight:normal;color:#f0b35a;margin:34px 0 8px}
+ p.s{color:#b9ad9c;margin:0 0 14px} svg{width:100%;height:auto;background:#1b1613;border:1px solid #ffffff18;border-radius:16px}
+ ol,ul{padding-left:22px} li{margin:6px 0} b{color:#f0b35a}
+ text{font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+</style></head><body><main>
+<h1>Luxe kastje met kaarslicht</h1>
+<p class="s">Schets van opzij, doorgesneden. Links is de voorkant, waar je kijkt. Niet op schaal.</p>
+<svg viewBox="0 0 760 500" role="img" aria-label="Doorsnede van het kastje: vooraan de lithofaan, daarachter een melkplaatje, achteraan de lampjes, onderaan de stekker">
+ <defs>
+  <radialGradient id="gl" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#ffb454" stop-opacity=".55"/><stop offset="1" stop-color="#ffb454" stop-opacity="0"/></radialGradient>
+  <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f0b35a"/></marker>
+ </defs>
+ <!-- tafel -->
+ <rect x="0" y="420" width="760" height="80" fill="#2a1c12"/>
+ <!-- lichtkamer wit vanbinnen -->
+ <rect x="232" y="92" width="286" height="262" fill="#f3efe6" opacity=".16"/>
+ <rect x="232" y="92" width="286" height="262" fill="url(#gl)" transform="translate(750,0) scale(-1,1)"/>
+ <!-- buitenkant zwart: boven (deksel), achter, bodem, voorrand -->
+ <rect x="200" y="62" width="340" height="26" rx="5" fill="#0b0a09" stroke="#6d6458"/>
+ <rect x="520" y="88" width="20" height="332" fill="#0b0a09" stroke="#6d6458"/>
+ <rect x="200" y="356" width="340" height="64" fill="#0b0a09" stroke="#6d6458"/>
+ <rect x="200" y="88" width="16" height="22" fill="#0b0a09" stroke="#6d6458"/>
+ <rect x="200" y="336" width="16" height="22" fill="#0b0a09" stroke="#6d6458"/>
+ <!-- lithofaan -->
+ <rect x="220" y="92" width="7" height="262" fill="#fff8ea" stroke="#f0b35a"/>
+ <!-- melkplaatje -->
+ <rect x="296" y="92" width="4" height="262" fill="#ffffff" opacity=".8"/>
+ <!-- LED's -->
+ <g fill="#ffd27a" stroke="#f0b35a"><circle cx="512" cy="140" r="7"/><circle cx="512" cy="200" r="7"/><circle cx="512" cy="260" r="7"/><circle cx="512" cy="320" r="7"/></g>
+ <g stroke="#ffcf7d" stroke-width="2" opacity=".7" stroke-dasharray="5 6"><path d="M500 140L310 120M500 200L310 200M500 260L310 262M500 320L310 338"/></g>
+ <!-- print + stekker -->
+ <rect x="430" y="372" width="70" height="26" rx="4" fill="#1f5a3a" stroke="#6fd3a0"/>
+ <rect x="532" y="378" width="22" height="14" rx="3" fill="#c9c9c9"/>
+ <path d="M554 385C620 385 640 440 700 432" fill="none" stroke="#c9c9c9" stroke-width="4"/>
+ <!-- naamplaatje -->
+ <rect x="190" y="372" width="12" height="34" fill="#f0b35a"/>
+ <!-- oog -->
+ <g transform="translate(70,222)"><path d="M0 0Q30-24 60 0Q30 24 0 0z" fill="none" stroke="#f4ecdf" stroke-width="2.5"/><circle cx="30" cy="0" r="8" fill="#f4ecdf"/></g>
+ <path d="M140 222L205 222" stroke="#f4ecdf" stroke-width="2" marker-end="url(#p)" stroke-dasharray="4 5"/>
+ <text x="52" y="270" fill="#b9ad9c" font-size="15">jij kijkt hier</text>
+ <!-- nummers -->
+ <g font-size="15" fill="#f4ecdf">
+  <g fill="#f0b35a" font-weight="700" font-size="16" text-anchor="middle">
+   <circle cx="223" cy="40" r="14" fill="#110e0c" stroke="#f0b35a"/><text x="223" y="46">1</text>
+   <circle cx="298" cy="40" r="14" fill="#110e0c" stroke="#f0b35a"/><text x="298" y="46">2</text>
+   <circle cx="400" cy="230" r="14" fill="#110e0c" stroke="#f0b35a"/><text x="400" y="236">3</text>
+   <circle cx="600" cy="200" r="14" fill="#110e0c" stroke="#f0b35a"/><text x="600" y="206">4</text>
+   <circle cx="465" cy="455" r="14" fill="#110e0c" stroke="#f0b35a"/><text x="465" y="461">5</text>
+   <circle cx="150" cy="455" r="14" fill="#110e0c" stroke="#f0b35a"/><text x="150" y="461">6</text>
+   <circle cx="620" cy="60" r="14" fill="#110e0c" stroke="#f0b35a"/><text x="620" y="66">7</text>
+  </g>
+  <g stroke="#f0b35a" stroke-width="1.5" fill="none" marker-end="url(#p)">
+   <path d="M223 55L223 88"/><path d="M298 55L298 88"/><path d="M586 200L524 200"/><path d="M465 441L465 402"/><path d="M160 445L192 400"/><path d="M606 62L544 72"/>
+  </g>
+ </g>
+</svg>
+<ol>
+ <li><b>De lithofaan.</b> Bolle kant naar voor. Schuift van boven in een gleuf, dus je kan ze wisselen.</li>
+ <li><b>Het melkplaatje.</b> Een dun wit plaatje (0,6 mm, zelf geprint). Het verdeelt het licht, zo zie je geen lichtvlekken.</li>
+ <li><b>De lichtkamer.</b> Ongeveer 5 cm diep en wit vanbinnen. Hoe dieper, hoe gelijker het licht.</li>
+ <li><b>De lampjes.</b> Warm witte LED's op de achterwand. Ze flakkeren zacht, als een kaars.</li>
+ <li><b>De sturing.</b> Een klein printje in de bodem regelt het flakkeren. Daarnaast zit de USB-C stekker, achteraan.</li>
+ <li><b>Het naamplaatje.</b> Vooraan onderaan, met een naam of korte tekst.</li>
+ <li><b>Het deksel.</b> Gaat eraf om de foto te wisselen. Buitenkant zwart of houtkleur, zodat er geen licht door de wand lekt.</li>
+</ol>
+</main></body></html>
