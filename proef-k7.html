@@ -176,21 +176,54 @@
           <span class="veld">Kies zelf je maat, van 6 tot 24 cm. Groter dan 13 x 18 cm kost iets meer: je ziet de prijs meteen hieronder.</span>
         </div>
       </fieldset>
-      <fieldset><legend>2. Waar komt hij te staan?</legend>
+      <fieldset><legend>2. Foto en kader</legend>
+        <div class="opties">
+          <label><input type="radio" name="fotos" value="een" checked><span>Eén foto</span></label>
+          <label><input type="radio" name="fotos" value="twee"><span>Twee foto's naast elkaar</span></label>
+        </div>
+        <div id="vak-foto2" class="verborgen">
+          <label class="kies" style="margin-top:12px"><input type="file" id="foto2" accept="image/*">Kies de tweede foto</label>
+          <span class="veld">Bijvoorbeeld vroeger en nu, of twee grootouders. Tik op een foto om die te verschuiven of in te zoomen.</span>
+        </div>
+        <span class="veld">Kader rond de foto</span>
+        <div class="opties">
+          <label><input type="radio" name="kader" value="recht" checked><span>Recht</span></label>
+          <label><input type="radio" name="kader" value="rond"><span>Ronde hoeken</span></label>
+          <label><input type="radio" name="kader" value="boog"><span>Boog bovenaan</span></label>
+          <label><input type="radio" name="kader" value="ovaal"><span>Ovaal</span></label>
+          <label><input type="radio" name="kader" value="hart"><span>Hart</span></label>
+        </div>
+        <span class="veld">Sfeer van de foto</span>
+        <div class="opties">
+          <label><input type="radio" name="sfeer" value="gewoon" checked><span>Gewoon</span></label>
+          <label><input type="radio" name="sfeer" value="zacht"><span>Zachter</span></label>
+          <label><input type="radio" name="sfeer" value="contrast"><span>Meer contrast</span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>3. Waar komt hij te staan?</legend>
         <div class="opties">
           <label><input type="radio" name="plek" value="binnen" checked><span>Binnen</span></label>
           <label><input type="radio" name="plek" value="buiten"><span>Buiten (weerbestendig)</span></label>
         </div>
       </fieldset>
-      <fieldset><legend>3. Tekst</legend>
+      <fieldset><legend>4. Tekst</legend>
         <div class="opties">
           <label><input type="radio" name="tekst" value="geen" checked><span>Geen</span></label>
           <label><input type="radio" name="tekst" value="naam"><span>Naam + regel</span></label>
+          <label><input type="radio" name="tekst" value="datums"><span>Naam + datums</span></label>
           <label><input type="radio" name="tekst" value="gedicht"><span>Gedicht</span></label>
         </div>
         <div id="vak-naam" class="verborgen">
           <label class="veld">Naam of tekst<input type="text" id="t1" maxlength="30" placeholder="bv. een naam"></label>
           <label class="veld">Tweede regel<input type="text" id="t2" maxlength="40" placeholder="bv. 1950 – 2024"></label>
+        </div>
+        <div id="vak-datums" class="verborgen">
+          <label class="veld">Naam<input type="text" id="d0" maxlength="30" placeholder="bv. een naam"></label>
+          <div class="tweevak">
+            <label class="veld">★ Geboren<input type="text" id="d1" maxlength="14" placeholder="bv. 12-03-1950"></label>
+            <label class="veld">✝ Overleden<input type="text" id="d2" maxlength="14" placeholder="bv. 04-11-2024"></label>
+          </div>
+          <span class="veld">Er komt een sterretje voor de geboortedatum en een kruisje voor de overlijdensdatum. Eén datum mag ook.</span>
         </div>
         <label class="veld verborgen" id="vak-gedicht">Gedicht (hoogstens 6 regels)<textarea id="gedicht" maxlength="260" placeholder="Typ hier je tekst, elke regel op een nieuwe lijn"></textarea></label>
         <div id="vak-letter" class="verborgen">
@@ -202,7 +235,7 @@
           </div>
         </div>
       </fieldset>
-      <fieldset><legend>4. Symbool</legend>
+      <fieldset><legend>5. Symbool</legend>
         <div class="opties">
           <label><input type="radio" name="sym" value="" checked><span>Geen</span></label>
           <label><input type="radio" name="sym" value="vlinder"><span>Vlinder</span></label>
@@ -225,7 +258,7 @@
           </div>
         </div>
       </fieldset>
-      <fieldset><legend>5. Luxe versie <small>met ingebouwd LED-licht</small></legend>
+      <fieldset><legend>6. Luxe versie <small>met ingebouwd LED-licht</small></legend>
         <div class="opties">
           <label><input type="radio" name="luxe" value="" checked><span>Zonder</span></label>
           <label><input type="radio" name="luxe" value="voet"><span>Op een voet</span></label>
@@ -242,10 +275,12 @@
           <label class="veld">Naam of tekst in de voorkant (mag leeg)<input type="text" id="luxenaam" maxlength="26" placeholder="bv. Voor altijd"></label>
         </div>
       </fieldset>
-      <fieldset><legend>6. Aantal <small>dezelfde lithofaan meerdere keren</small></legend>
+      <fieldset><legend>7. Aantal en cadeau</legend>
         <label class="veld" style="margin-top:0">Hoeveel stuks?<input type="number" id="aantal" min="1" max="20" step="1" value="1" inputmode="numeric" style="max-width:110px"></label>
         <span class="veld">Vanaf het tweede stuk van dezelfde foto krijg je 20 % korting per stuk. Handig voor de hele familie.</span>
         <label class="vink"><input type="checkbox" id="voorbeeld"><span><b>10 % korting</b> als ik een foto van jouw lithofaan als voorbeeld op deze pagina mag tonen. Tijdelijke startactie.</span></label>
+        <label class="vink"><input type="checkbox" id="cadeau"><span><b>Het is een cadeau.</b> Ik steek er gratis een kaartje bij met jouw boodschap.</span></label>
+        <label class="veld verborgen" id="vak-cadeau">Boodschap op het kaartje<textarea id="cadeautekst" maxlength="200" style="min-height:80px" placeholder="bv. Voor mama, omdat we haar nooit vergeten. Liefs, Marie"></textarea></label>
       </fieldset>
 
       <div class="totaal">
@@ -275,10 +310,11 @@
   <h2 id="prijzen">Prijzen</h2>
   <table>
     <tr><td>Je lithofaan<small>10 x 10 cm of 13 x 18 cm, staand of liggend</small></td><td>€ 15</td></tr>
-    <tr><td>Tekst<small>een naam met een regel, of een gedicht</small></td><td>+ € 5</td></tr>
+    <tr><td>Tekst<small>een naam met een regel, een naam met datums, of een gedicht</small></td><td>+ € 5</td></tr>
     <tr><td>Symbool zonder tekst<small>vlinder, hartje, ster, kruisje, pootje of bloem</small></td><td>+ € 5</td></tr>
     <tr><td>Symbool bij een tekst<small>neem je tekst, dan is het symbool gratis</small></td><td>gratis</td></tr>
     <tr><td>Eigen symbool<small>je eigen tekening of logo</small></td><td>gratis</td></tr>
+    <tr><td>Kader, sfeer, twee foto's, cadeaukaartje<small>ronde hoeken, boog, ovaal of hart; zachter of meer contrast</small></td><td>gratis</td></tr>
     <tr><td>Voor buiten<small>weerbestendig materiaal, voor terras, raam of tuin</small></td><td>+ € 5</td></tr>
     <tr><td>Op maat<small>je kiest zelf breedte en hoogte, binnen 13 x 18 cm</small></td><td>+ € 5</td></tr>
     <tr><td>Groter dan 13 x 18 cm<small>tot 24 x 24 cm, per begonnen 100 cm² extra (bv. 15 x 20 cm = + € 5, 24 x 24 cm = + € 20)</small></td><td>+ € 5</td></tr>
@@ -319,7 +355,8 @@
   var LETTER = { klassiek: 'Georgia, "Times New Roman", serif', sierlijk: '"Segoe Script","Brush Script MT","Snell Roundhand",cursive', strak: 'system-ui, "Segoe UI", Roboto, sans-serif' };
   var KLEUR = { zwart: ['#1c1c1e', '#8d8d92'], wit: ['#f4f2ee', '#9a958c'], hout: ['#a9794d', '#5e3f22'], grijs: ['#6b6e73', '#d6d8db'] };
   var SYM = { vlinder: 'Vlinder', hart: 'Hartje', ster: 'Ster', kruis: 'Kruisje', poot: 'Pootje', bloem: 'Bloem', eigen: 'Eigen symbool' };
-  var origineel = null, grootte = 0, eigenZ = null, eigenW = null;
+  var origineel = null, grootte = 0, eigenZ = null, eigenW = null, beeld2 = null, z2 = 1, ox2 = 0, oy2 = 0, actief = 1;
+  var KADER = { rond: 'ronde hoeken', boog: 'boog bovenaan', ovaal: 'ovaal', hart: 'hart' };
 
   function vorm(soort, r) {                                 // eigen getekende symbolen rond (0,0), r = halve hoogte
     var i, h;
@@ -386,7 +423,10 @@
     if (s.maat === 'opmaat') { s.mb = getal('mb', 6, 24, 0.5); s.mh = getal('mh', 6, 24, 0.5); s.verh = s.mb / s.mh; s.opp = s.mb * s.mh;
       s.maatnaam = 'Op maat ' + cm(s.mb) + ' x ' + cm(s.mh) + ' cm'; }
     else { s.verh = VERH[s.maat]; s.opp = 0; s.maatnaam = MAAT[s.maat]; }
-    s.heeftTekst = s.tekst === 'naam' ? !!(s.t1 || s.t2) : s.regels.length > 0;
+    s.kader = kies('kader'); s.fotos = kies('fotos'); s.sfeer = kies('sfeer'); s.cadeau = el('cadeau').checked; s.cadeautekst = el('cadeautekst').value.trim();
+    if (s.fotos !== 'twee') actief = 1;
+    if (s.tekst === 'datums') { s.d0 = el('d0').value.trim(); s.d1 = el('d1').value.trim(); s.d2 = el('d2').value.trim(); }
+    s.heeftTekst = s.tekst === 'naam' ? !!(s.t1 || s.t2) : s.tekst === 'datums' ? !!(s.d0 || s.d1 || s.d2) : s.regels.length > 0;
     return s;
   }
 
@@ -397,15 +437,22 @@
     var band = 0;
     if (s.tekst === 'gedicht' && s.regels.length) band = Math.round(B * (0.05 + 0.066 * s.regels.length));
     else if (s.tekst === 'naam' && s.heeftTekst) band = Math.round(B * (s.t1 && s.t2 ? 0.19 : 0.13));
+    else if (s.tekst === 'datums' && s.heeftTekst) band = Math.round(B * (s.d0 && (s.d1 || s.d2) ? 0.19 : 0.13));
     else if (symOnder) band = Math.round(B * 0.13);
     var H = rand + fh + (band ? band + Math.round(rand * 0.4) : 0) + Math.round(rand * 1.8);
     doek.width = B; doek.height = H;
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, B, H);        // kader = dik = donker
+    var twee = s.fotos === 'twee', tus = twee ? Math.round(B * 0.014) : 0, hw = twee ? (fw - tus) / 2 : fw;      // twee foto's: elk een helft
+    var vakken = twee ? [[rand, hw, beeld, zoom, ox, oy], [rand + hw + tus, hw, beeld2, z2, ox2, oy2]] : [[rand, fw, beeld, zoom, ox, oy]];
     if (beeld) {
-      var sc = Math.max(fw / beeld.width, fh / beeld.height) * zoom, bw = fw / sc, bh = fh / sc;
-      ctx.filter = 'grayscale(1)';
-      ctx.drawImage(beeld, (beeld.width - bw) / 2 * (1 - ox), (beeld.height - bh) / 2 * (1 - oy), bw, bh, rand, rand, fw, fh);
-      ctx.filter = 'none';
+      vakken.forEach(function (k) {
+        if (!k[2]) { ctx.fillStyle = '#6a6a6a'; ctx.fillRect(k[0], rand, k[1], fh); ctx.fillStyle = '#e6e6e6'; ctx.font = Math.round(B * 0.034) + 'px Georgia';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('Kies de tweede foto', k[0] + k[1] / 2, rand + fh / 2, k[1] * 0.9); return; }
+        var sc = Math.max(k[1] / k[2].width, fh / k[2].height) * k[3], bw = k[1] / sc, bh = fh / sc;
+        ctx.filter = 'grayscale(1)';
+        ctx.drawImage(k[2], (k[2].width - bw) / 2 * (1 - k[4]), (k[2].height - bh) / 2 * (1 - k[5]), bw, bh, k[0], rand, k[1], fh);
+        ctx.filter = 'none';
+      });
     } else {
       ctx.fillStyle = '#6a6a6a'; ctx.fillRect(rand, rand, fw, fh);
       ctx.fillStyle = '#e6e6e6'; ctx.font = Math.round(B * 0.042) + 'px Georgia'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -430,6 +477,19 @@
         ctx.font = (s.letter === 'klassiek' ? 'italic ' : '') + Math.round(B * 0.043) + 'px ' + font;
         var stap = B * 0.066, begin = y0 + band / 2 - stap * (s.regels.length - 1) / 2;
         s.regels.forEach(function (r, i) { ctx.fillText(r, tx, begin + i * stap, tb); });
+      } else if (s.tekst === 'datums') {                     // naam, daaronder: ster + geboortedatum, kruis + overlijdensdatum
+        var beide = s.d0 && (s.d1 || s.d2);
+        ctx.font = Math.round(B * 0.058) + 'px ' + font;
+        if (s.d0) ctx.fillText(s.d0, tx, y0 + band * (beide ? 0.36 : 0.5), tb);
+        if (s.d1 || s.d2) {
+          ctx.font = Math.round(B * 0.04) + 'px ' + font;
+          var rr = B * 0.02, g1 = B * 0.014, g2 = B * 0.05, w1 = s.d1 ? ctx.measureText(s.d1).width : 0, w2 = s.d2 ? ctx.measureText(s.d2).width : 0;
+          var breed = (s.d1 ? 2 * rr + g1 + w1 : 0) + (s.d1 && s.d2 ? g2 : 0) + (s.d2 ? 2 * rr + g1 + w2 : 0), xx = tx - breed / 2, yy = y0 + band * (beide ? 0.74 : 0.5);
+          ctx.textAlign = 'left';
+          if (s.d1) { symbool('ster', xx + rr, yy, rr, '#000'); ctx.fillStyle = '#000'; ctx.fillText(s.d1, xx + 2 * rr + g1, yy); xx += 2 * rr + g1 + w1 + g2; }
+          if (s.d2) { symbool('kruis', xx + rr, yy, rr * 1.1, '#000'); ctx.fillStyle = '#000'; ctx.fillText(s.d2, xx + 2 * rr + g1, yy); }
+          ctx.textAlign = 'center';
+        }
       }
     }
     // contrast van het fotodeel oprekken, dan omzetten naar licht door kunststof
@@ -444,10 +504,13 @@
     for (y = 0; y < H; y++) for (x = 0; x < B; x++) {
       i = (y * B + x) * 4;
       var a = p[i] / 255;
-      if (beeld && x >= rand && x < rand + fw && y >= rand && y < rand + fh) a = Math.pow(Math.min(1, Math.max(0, (p[i] - lo) / bereik)), 0.85);
+      if (beeld && x >= rand && x < rand + fw && y >= rand && y < rand + fh) { a = Math.pow(Math.min(1, Math.max(0, (p[i] - lo) / bereik)), 0.85);
+        if (s.sfeer === 'zacht') a = 0.1 + 0.8 * Math.pow(a, 0.9); else if (s.sfeer === 'contrast') a = a < 0.5 ? 2 * a * a : 1 - 2 * (1 - a) * (1 - a); }
       p[i] = p[i + 1] = p[i + 2] = Math.round(a * 255);
     }
     ctx.putImageData(d, 0, 0);
+    if (tus) { ctx.fillStyle = '#000'; ctx.fillRect(rand + hw, rand, tus, fh); }
+    if (s.kader !== 'recht') vakken.forEach(function (k) { kader(s.kader, k[0], rand, k[1], fh); });
     if (s.sym && s.symplek === 'foto') symbool(s.sym, rand + fw - B * 0.105, rand + B * 0.105, B * 0.06, '#fff', '#000');
     d = ctx.getImageData(0, 0, B, H); p = d.data;
     var lx = B / 2, ly = H * 0.56, ls = 2 * Math.pow(0.46 * Math.max(B, H), 2), plat = !!s.luxe;   // lampje zit achter het midden
@@ -460,6 +523,16 @@
     ctx.putImageData(d, 0, 0);
     toneel(s, H);
     toon(s);
+  }
+
+  function kader(soort, x, y, w, h) {                        // alles buiten de vorm wordt dik (donker): kader rond de foto
+    ctx.beginPath(); ctx.rect(x - 1, y - 1, w + 2, h + 2);
+    if (soort === 'rond') { var r = Math.min(w, h) * 0.1; ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+    else if (soort === 'boog') { var b = Math.min(w / 2, h); ctx.moveTo(x, y + h); ctx.lineTo(x, y + b); ctx.ellipse(x + w / 2, y + b, w / 2, b, 0, Math.PI, 2 * Math.PI); ctx.lineTo(x + w, y + h); ctx.closePath(); }
+    else if (soort === 'ovaal') { ctx.moveTo(x + w, y + h / 2); ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, 2 * Math.PI); }
+    else if (soort === 'hart') { var P = function (a, b) { return [x + a * w, y + b * h]; }, C = function (a, b, c, d, e, f) { ctx.bezierCurveTo(x + a * w, y + b * h, x + c * w, y + d * h, x + e * w, y + f * h); };
+      ctx.moveTo.apply(ctx, P(0.5, 0.98)); C(0.1, 0.7, -0.05, 0.38, 0.08, 0.2); C(0.2, 0.02, 0.42, 0.02, 0.5, 0.24); C(0.58, 0.02, 0.8, 0.02, 0.92, 0.2); C(1.05, 0.38, 0.9, 0.7, 0.5, 0.98); ctx.closePath(); }
+    ctx.fillStyle = '#000'; ctx.fill('evenodd');
   }
 
   function toneel(s, H) {                                    // plat werkbeeld -> bol plaatje op een tafel, met licht en weerkaatsing
@@ -506,6 +579,9 @@
 
   function toon(s) {                                         // velden tonen/verbergen, luxe-houder, prijs
     el('vak-naam').classList.toggle('verborgen', s.tekst !== 'naam');
+    el('vak-datums').classList.toggle('verborgen', s.tekst !== 'datums');
+    el('vak-foto2').classList.toggle('verborgen', s.fotos !== 'twee');
+    el('vak-cadeau').classList.toggle('verborgen', !s.cadeau);
     el('vak-gedicht').classList.toggle('verborgen', s.tekst !== 'gedicht');
     el('vak-letter').classList.toggle('verborgen', s.tekst === 'geen');
     el('vak-symplek').classList.toggle('verborgen', !s.sym);
@@ -523,11 +599,14 @@
     if (s.maat === 'opmaat') r.push(['Op maat gemaakt', 5]);
     if (groter) r.push(['Groter dan 13 x 18 cm', groter]);
     if (s.plek === 'buiten') r.push(['Voor buiten', 5]);
-    if (s.tekst !== 'geen') r.push([s.tekst === 'gedicht' ? 'Gedicht' : 'Naam + regel', 5]);
+    if (s.fotos === 'twee') r.push(["Twee foto's naast elkaar", 0]);
+    if (s.kader !== 'recht') r.push(['Kader: ' + KADER[s.kader], 0]);
+    if (s.tekst !== 'geen') r.push([s.tekst === 'gedicht' ? 'Gedicht' : s.tekst === 'datums' ? 'Naam + datums' : 'Naam + regel', 5]);
     if (s.sym) r.push([s.sym === 'eigen' ? 'Eigen symbool' : 'Symbool: ' + SYM[s.sym].toLowerCase(), s.sym === 'eigen' || s.tekst !== 'geen' ? 0 : 5]);   // symbool is gratis bij tekst (Thomas 24/12)
     if (s.luxe) r.push(['Luxe: ' + (s.luxe === 'voet' ? 'op een voet' : 'in een kastje') + ', ' + s.kleur, 30]);
     var stuk = r.reduce(function (a, x) { return a + x[1]; }, 0), extra = Math.round(stuk * 0.8);
     if (s.aantal > 1) r.push([(s.aantal - 1) + ' extra ' + (s.aantal > 2 ? 'stuks' : 'stuk') + ' (elk € ' + extra + ', 20 % korting)', (s.aantal - 1) * extra]);
+    if (s.cadeau) r.push(['Cadeau: kaartje met jouw boodschap', 0]);
     if (s.voorbeeld) r.push(['Mag als voorbeeld op de site (10 % korting)', -Math.round((stuk + (s.aantal - 1) * extra) * 0.1)]);
     var tot = 0, lijst = el('regels'); lijst.textContent = '';
     r.forEach(function (x, i) { tot += x[1]; var li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span');
@@ -547,6 +626,14 @@
     };
     im.src = bron;
   }
+  el('foto2').addEventListener('change', function (e) {      // tweede foto
+    var f = e.target.files[0]; if (!f) return;
+    var r = new FileReader(); r.onload = function () { var im = new Image(); im.onload = function () {
+      var m = 1400 / Math.max(im.width, im.height);
+      if (m < 1) { var c = document.createElement('canvas'); c.width = im.width * m; c.height = im.height * m; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); beeld2 = c; } else beeld2 = im;
+      z2 = 1; ox2 = 0; oy2 = 0; actief = 2; el('zoom').value = 1; teken(); }; im.src = r.result; };
+    r.readAsDataURL(f);
+  });
   el('foto').addEventListener('change', function (e) {
     var f = e.target.files[0]; if (!f) return;
     grootte = f.size;
@@ -581,25 +668,34 @@
   el('keuzes').addEventListener('input', teken);
   [['mb', 6, 24, 0.5], ['mh', 6, 24, 0.5], ['aantal', 1, 20, 1]].forEach(function (g) {   // na het typen de echte (begrensde) waarde tonen
     el(g[0]).addEventListener('change', function () { this.value = getal(g[0], g[1], g[2], g[3]); teken(); }); });
-  el('zoom').addEventListener('input', function () { zoom = parseFloat(this.value); teken(); });
+  el('zoom').addEventListener('input', function () { if (actief === 2) z2 = parseFloat(this.value); else zoom = parseFloat(this.value); teken(); });
   el('licht').addEventListener('click', function () {
     aan = !aan; this.textContent = aan ? 'Licht uit' : 'Licht aan';
     el('podium').classList.toggle('uit', !aan); teken();
   });
   var sleep = null;                                          // foto verslepen om de uitsnede te kiezen
-  scherm.addEventListener('pointerdown', function (e) { if (!beeld) return; sleep = { x: e.clientX, y: e.clientY, ox: ox, oy: oy }; scherm.setPointerCapture(e.pointerId); });
+  scherm.addEventListener('pointerdown', function (e) {
+    if (!beeld) return;
+    var vak = scherm.getBoundingClientRect();
+    if (kies('fotos') === 'twee') { actief = (e.clientX - vak.left) > vak.width / 2 && beeld2 ? 2 : 1; el('zoom').value = actief === 2 ? z2 : zoom; }
+    sleep = { x: e.clientX, y: e.clientY, ox: actief === 2 ? ox2 : ox, oy: actief === 2 ? oy2 : oy }; scherm.setPointerCapture(e.pointerId);
+  });
   scherm.addEventListener('pointermove', function (e) {
     if (!sleep) return;
-    var k = 2.2 / scherm.getBoundingClientRect().width;
-    ox = Math.max(-1, Math.min(1, sleep.ox + (e.clientX - sleep.x) * k));
-    oy = Math.max(-1, Math.min(1, sleep.oy + (e.clientY - sleep.y) * k)); teken();
+    var k = 2.2 / scherm.getBoundingClientRect().width * (kies('fotos') === 'twee' ? 2 : 1);
+    var nx = Math.max(-1, Math.min(1, sleep.ox + (e.clientX - sleep.x) * k)), ny = Math.max(-1, Math.min(1, sleep.oy + (e.clientY - sleep.y) * k));
+    if (actief === 2) { ox2 = nx; oy2 = ny; } else { ox = nx; oy = ny; } teken();
   });
   ['pointerup', 'pointercancel'].forEach(function (n) { scherm.addEventListener(n, function () { sleep = null; }); });
 
   el('bestel').addEventListener('click', function () {
     var s = toon(staat()), m = el('melding');
     var q = new URLSearchParams({ maat: s.maatnaam, aantal: String(s.aantal), voorbeeld: s.voorbeeld ? 'ja, mag als voorbeeld op de site (10 % korting)' : '',
-      uitsnede: beeld ? 'zoom=' + zoom.toFixed(2) + ' x=' + ox.toFixed(3) + ' y=' + oy.toFixed(3) + ' verh=' + s.verh.toFixed(4) : '', plek: s.plek, tekst: s.tekst === 'naam' ? [s.t1, s.t2].filter(Boolean).join(' / ') : s.regels.join(' / '),
+      uitsnede: beeld ? 'zoom=' + zoom.toFixed(2) + ' x=' + ox.toFixed(3) + ' y=' + oy.toFixed(3) + ' verh=' + (s.verh * (s.fotos === 'twee' ? 0.4926 : 1)).toFixed(4) +
+        (s.fotos === 'twee' && beeld2 ? ' | foto 2 (rechts): zoom=' + z2.toFixed(2) + ' x=' + ox2.toFixed(3) + ' y=' + oy2.toFixed(3) + ' verh=' + (s.verh * 0.4926).toFixed(4) : '') : '',
+      kader: (s.fotos === 'twee' ? "twee foto's naast elkaar, " : '') + (KADER[s.kader] || 'recht'), sfeer: s.sfeer === 'gewoon' ? '' : s.sfeer === 'zacht' ? 'zachter' : 'meer contrast',
+      cadeau: s.cadeau ? 'ja' + (s.cadeautekst ? ', kaartje: ' + s.cadeautekst : '') : '',
+      plek: s.plek, tekst: s.tekst === 'naam' ? [s.t1, s.t2].filter(Boolean).join(' / ') : s.tekst === 'datums' ? [s.d0, s.d1 && '★ ' + s.d1, s.d2 && '✝ ' + s.d2].filter(Boolean).join(' / ') : s.regels.join(' / '),
       lettertype: s.tekst === 'geen' ? '' : s.letter, symbool: s.sym ? SYM[s.sym] + (s.sym === 'eigen' ? ', zie upload' : '') + (s.symplek === 'foto' ? ' (in de foto)' : ' (bij de tekst)') : '',
       luxe: s.luxe ? s.luxe + ', ' + s.kleur + (s.luxenaam ? ', tekst: ' + s.luxenaam : '') : '', totaal: '€ ' + s.totaal });
     var doel = TALLY + '?' + q.toString();
