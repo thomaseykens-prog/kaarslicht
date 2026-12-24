@@ -309,14 +309,15 @@
 
   <h2 id="prijzen">Prijzen</h2>
   <table>
-    <tr><td>Je lithofaan<small>10 x 10 cm of 13 x 18 cm, staand of liggend</small></td><td>€ 15</td></tr>
+    <tr><td>Vierkant, 10 x 10 cm</td><td>€ 15</td></tr>
+    <tr><td>Staand of liggend, 13 x 18 cm</td><td>€ 20</td></tr>
     <tr><td>Tekst<small>een naam met een regel, een naam met datums, of een gedicht</small></td><td>+ € 5</td></tr>
     <tr><td>Symbool zonder tekst<small>vlinder, hartje, ster, kruisje, pootje of bloem</small></td><td>+ € 5</td></tr>
     <tr><td>Symbool bij een tekst<small>neem je tekst, dan is het symbool gratis</small></td><td>gratis</td></tr>
     <tr><td>Eigen symbool<small>je eigen tekening of logo</small></td><td>gratis</td></tr>
     <tr><td>Kader, sfeer, twee foto's, cadeaukaartje<small>ronde hoeken, boog, ovaal of hart; zachter of meer contrast</small></td><td>gratis</td></tr>
     <tr><td>Voor buiten<small>weerbestendig materiaal, voor terras, raam of tuin</small></td><td>+ € 5</td></tr>
-    <tr><td>Op maat<small>je kiest zelf breedte en hoogte, binnen 13 x 18 cm</small></td><td>+ € 5</td></tr>
+    <tr><td>Op maat<small>je kiest zelf breedte en hoogte, binnen 13 x 18 cm; tot 10 x 10 cm vanaf € 15, groter vanaf € 20</small></td><td>+ € 5</td></tr>
     <tr><td>Groter dan 13 x 18 cm<small>tot 24 x 24 cm, per begonnen 100 cm² extra (bv. 15 x 20 cm = + € 5, 24 x 24 cm = + € 20)</small></td><td>+ € 5</td></tr>
     <tr><td>Luxe versie<small>voet of kastje in jouw kleur, ingebouwd LED-licht (USB) en doosje</small></td><td>+ € 30</td></tr>
     <tr><td>Meerdere stuks van dezelfde foto<small>vanaf het tweede stuk</small></td><td>− 20 %</td></tr>
@@ -591,11 +592,12 @@
     if (s.luxe) { var k = KLEUR[s.kleur]; h.style.setProperty('--hk', k[0]); h.style.setProperty('--hl', k[1]); }
     el('plaatje').textContent = s.luxe ? (s.luxenaam || ' ') : '';
     el('vak-maat').classList.toggle('verborgen', s.maat !== 'opmaat');
-    // prijs (Thomas 24/12): elk stuk 15; tekst, symbool, buiten elk +5; luxe +30; op maat binnen 13x18 +5; groter: +5 per begonnen 100 cm2 extra
+    // prijs (Thomas 24/12): 10x10 = 15, 13x18 = 20; tekst, symbool, buiten elk +5; luxe +30; op maat binnen 13x18 +5; groter: +5 per begonnen 100 cm2 extra
     // aantal: vanaf het 2de stuk 20 % korting per stuk; 10 % korting als het ontwerp als voorbeeld gebruikt mag worden (startactie)
     var past = !s.opp || (Math.min(s.mb, s.mh) <= 13 && Math.max(s.mb, s.mh) <= 18);   // past binnen 13 x 18 (staand of liggend)?
     var groter = past ? 0 : 5 * Math.max(1, Math.ceil((s.opp - 234) / 100));
-    var r = [[s.maatnaam, 15]];
+    var klein = s.maat === 'vierkant' || (s.maat === 'opmaat' && s.mb <= 10 && s.mh <= 10);   // 10 x 10 (of kleiner) = 15, groter = 20 (Thomas 24/12)
+    var r = [[s.maatnaam, klein ? 15 : 20]];
     if (s.maat === 'opmaat') r.push(['Op maat gemaakt', 5]);
     if (groter) r.push(['Groter dan 13 x 18 cm', groter]);
     if (s.plek === 'buiten') r.push(['Voor buiten', 5]);
