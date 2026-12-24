@@ -148,6 +148,11 @@
           <label><input type="radio" name="sym" value="kruis"><span>Kruisje</span></label>
           <label><input type="radio" name="sym" value="poot"><span>Pootje</span></label>
           <label><input type="radio" name="sym" value="bloem"><span>Bloem</span></label>
+          <label><input type="radio" name="sym" value="eigen"><span>Eigen symbool</span></label>
+        </div>
+        <div id="vak-eigen" class="verborgen">
+          <label class="kies" style="margin-top:10px"><input type="file" id="symfoto" accept="image/*">Kies je symbool</label>
+          <span class="veld">Werkt het best met een eenvoudige tekening of logo: zwart op wit, of met een doorzichtige achtergrond. Gratis.</span>
         </div>
         <div id="vak-symplek" class="verborgen">
           <span class="veld">Plaats van het symbool</span>
@@ -195,7 +200,7 @@
   <h2>Zo werkt het</h2>
   <div class="stappen">
     <div class="stap"><b>Stap 1</b><strong>Je stelt samen en bestelt</strong>Je stuurt je foto en je keuzes door.</div>
-    <div class="stap"><b>Stap 2</b><strong>Je krijgt een voorbeeld</strong>Pas als jij tevreden bent, print ik hem.</div>
+    <div class="stap"><b>Stap 2</b><strong>Je krijgt een voorbeeld</strong>Ben je tevreden, dan betaal je via overschrijving of Payconiq en print ik hem.</div>
     <div class="stap"><b>Stap 3</b><strong>Ophalen of brengen</strong>Zet er een LED-lichtje achter en de foto licht op.</div>
   </div>
 
@@ -206,6 +211,7 @@
     <tr><td>Voor buiten<small>weerbestendig materiaal, voor terras, raam of tuin</small></td><td>+ € 5</td></tr>
     <tr><td>Tekst<small>een naam met een regel, of een gedicht</small></td><td>+ € 5</td></tr>
     <tr><td>Symbool<small>vlinder, hartje, ster, kruisje, pootje of bloem</small></td><td>+ € 5</td></tr>
+    <tr><td>Eigen symbool<small>je eigen tekening of logo</small></td><td>gratis</td></tr>
     <tr><td>Luxe versie<small>voet of kastje in jouw kleur, ingebouwd LED-licht (USB) en doosje</small></td><td>+ € 30</td></tr>
   </table>
 
@@ -217,6 +223,7 @@
 
   <h2>Veelgestelde vragen</h2>
   <details><summary>Welke foto werkt het best?</summary><p>Een scherpe foto waarop het gezicht goed zichtbaar is. Een foto van je gsm is meestal prima. Stuur liefst het origineel en geen screenshot. Is de foto wat donker, dan kan ik dat vaak oplossen.</p></details>
+  <details><summary>Mijn foto is heel groot. Is dat een probleem?</summary><p>Nee. Is je foto groter dan 9 MB, dan maakt de pagina bij het bestellen zelf een kleinere versie en bewaart die op je toestel. Die kies je dan in het formulier. Voor de print maakt dat geen verschil.</p></details>
   <details><summary>Hoe lang duurt het?</summary><p>Meestal een paar dagen. Je krijgt eerst het voorbeeld, daarna duurt het printen 4 tot 6 uur.</p></details>
   <details><summary>Welk lichtje gebruik ik?</summary><p>Een LED-waxinelichtje of een klein LED-lampje achter het plaatje. Bij de luxe versie zit het licht ingebouwd.</p></details>
   <details><summary>Kan ik iets vragen dat hier niet bij staat?</summary><p>Ja. Een andere maat, een eigen symbool of een andere tekst: zet het bij je bestelling en ik bekijk het met je.</p></details>
@@ -237,7 +244,8 @@
   var MAAT = { vierkant: 'Vierkant 10 x 10 cm', staand: 'Staand 13 x 18 cm', liggend: 'Liggend 18 x 13 cm' };
   var LETTER = { klassiek: 'Georgia, "Times New Roman", serif', sierlijk: '"Segoe Script","Brush Script MT","Snell Roundhand",cursive', strak: 'system-ui, "Segoe UI", Roboto, sans-serif' };
   var KLEUR = { zwart: ['#1c1c1e', '#8d8d92'], wit: ['#f4f2ee', '#9a958c'], hout: ['#a9794d', '#5e3f22'], grijs: ['#6b6e73', '#d6d8db'] };
-  var SYM = { vlinder: 'Vlinder', hart: 'Hartje', ster: 'Ster', kruis: 'Kruisje', poot: 'Pootje', bloem: 'Bloem' };
+  var SYM = { vlinder: 'Vlinder', hart: 'Hartje', ster: 'Ster', kruis: 'Kruisje', poot: 'Pootje', bloem: 'Bloem', eigen: 'Eigen symbool' };
+  var origineel = null, grootte = 0, eigenZ = null, eigenW = null;
 
   function vorm(soort, r) {                                 // eigen getekende symbolen rond (0,0), r = halve hoogte
     var i, h;
@@ -272,6 +280,13 @@
     }
   }
   function symbool(soort, cx, cy, r, kleur, rand) {
+    if (soort === 'eigen') {                                 // eigen plaatje als silhouet
+      if (!eigenZ) return;
+      var h = 2 * r, w = Math.min(h * eigenZ.width / eigenZ.height, 3.4 * r); h = w * eigenZ.height / eigenZ.width;
+      if (rand) for (var a = 0; a < 8; a++) ctx.drawImage(eigenZ, cx - w / 2 + Math.cos(a * Math.PI / 4) * r * 0.1, cy - h / 2 + Math.sin(a * Math.PI / 4) * r * 0.1, w, h);
+      ctx.drawImage(kleur === '#fff' ? eigenW : eigenZ, cx - w / 2, cy - h / 2, w, h);
+      return;
+    }
     ctx.save(); ctx.translate(cx, cy); ctx.lineJoin = 'round';
     vorm(soort, r);
     if (rand) { ctx.strokeStyle = rand; ctx.lineWidth = r * 0.3; ctx.stroke(); }
@@ -365,6 +380,7 @@
     el('vak-gedicht').classList.toggle('verborgen', s.tekst !== 'gedicht');
     el('vak-letter').classList.toggle('verborgen', s.tekst === 'geen');
     el('vak-symplek').classList.toggle('verborgen', !s.sym);
+    el('vak-eigen').classList.toggle('verborgen', s.sym !== 'eigen');
     el('vak-luxe').classList.toggle('verborgen', !s.luxe);
     var h = el('houder'); h.className = s.luxe;
     if (s.luxe) { var k = KLEUR[s.kleur]; h.style.setProperty('--hk', k[0]); h.style.setProperty('--hl', k[1]); }
@@ -372,11 +388,11 @@
     var r = [[MAAT[s.maat], s.maat === 'vierkant' ? 15 : 20]];
     if (s.plek === 'buiten') r.push(['Voor buiten', 5]);
     if (s.tekst !== 'geen') r.push([s.tekst === 'gedicht' ? 'Gedicht' : 'Naam + regel', 5]);
-    if (s.sym) r.push(['Symbool: ' + SYM[s.sym].toLowerCase(), 5]);
+    if (s.sym) r.push([s.sym === 'eigen' ? 'Eigen symbool' : 'Symbool: ' + SYM[s.sym].toLowerCase(), s.sym === 'eigen' ? 0 : 5]);
     if (s.luxe) r.push(['Luxe: ' + (s.luxe === 'voet' ? 'op een voet' : 'in een kastje') + ', ' + s.kleur, 30]);
     var tot = 0, lijst = el('regels'); lijst.textContent = '';
     r.forEach(function (x, i) { tot += x[1]; var li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span');
-      a.textContent = x[0]; b.textContent = (i ? '+ ' : '') + '€ ' + x[1]; li.appendChild(a); li.appendChild(b); lijst.appendChild(li); });
+      a.textContent = x[0]; b.textContent = x[1] ? (i ? '+ ' : '') + '€ ' + x[1] : 'gratis'; li.appendChild(a); li.appendChild(b); lijst.appendChild(li); });
     el('som').textContent = '€ ' + tot; s.totaal = tot; s.lijst = r;
     return s;
   }
@@ -384,6 +400,7 @@
   function laad(bron) {
     var im = new Image();
     im.onload = function () {                                // grote foto's verkleinen (sneller op de gsm)
+      origineel = im;
       var m = 1400 / Math.max(im.width, im.height);
       if (m < 1) { var c = document.createElement('canvas'); c.width = im.width * m; c.height = im.height * m;
         c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); beeld = c; } else beeld = im;
@@ -393,7 +410,34 @@
   }
   el('foto').addEventListener('change', function (e) {
     var f = e.target.files[0]; if (!f) return;
+    grootte = f.size;
     var r = new FileReader(); r.onload = function () { laad(r.result); }; r.readAsDataURL(f);
+  });
+  el('symfoto').addEventListener('change', function (e) {    // eigen symbool: zwart silhouet maken
+    var f = e.target.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var m = Math.min(1, 500 / Math.max(im.width, im.height)), w = Math.max(1, Math.round(im.width * m)), h = Math.max(1, Math.round(im.height * m));
+        var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h);
+        var d = x.getImageData(0, 0, w, h), p = d.data, i, doorz = false, x0 = w, y0 = h, x1 = 0, y1 = 0;
+        for (i = 3; i < p.length; i += 4) if (p[i] < 200) { doorz = true; break; }
+        var wit = document.createElement('canvas'); wit.width = w; wit.height = h; var dw = x.createImageData(w, h), q = dw.data;
+        for (i = 0; i < p.length; i += 4) {
+          var lum = 0.3 * p[i] + 0.59 * p[i + 1] + 0.11 * p[i + 2], aan = doorz ? p[i + 3] > 128 : lum < 140;
+          p[i] = p[i + 1] = p[i + 2] = 0; p[i + 3] = aan ? 255 : 0; q[i] = q[i + 1] = q[i + 2] = 255; q[i + 3] = aan ? 255 : 0;
+          if (aan) { var px = (i / 4) % w, py = Math.floor(i / 4 / w); if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py; }
+        }
+        if (x1 < x0) { eigenZ = eigenW = null; teken(); return; }
+        x.putImageData(d, 0, 0); wit.getContext('2d').putImageData(dw, 0, 0);
+        var knip = function (bron) { var k = document.createElement('canvas'); k.width = x1 - x0 + 1; k.height = y1 - y0 + 1;
+          k.getContext('2d').drawImage(bron, x0, y0, k.width, k.height, 0, 0, k.width, k.height); return k; };
+        eigenZ = knip(c); eigenW = knip(wit); teken();
+      };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(f);
   });
   el('keuzes').addEventListener('input', teken);
   el('zoom').addEventListener('input', function () { zoom = parseFloat(this.value); teken(); });
@@ -414,9 +458,23 @@
   el('bestel').addEventListener('click', function () {
     var s = toon(staat()), m = el('melding');
     var q = new URLSearchParams({ maat: MAAT[s.maat], plek: s.plek, tekst: s.tekst === 'naam' ? [s.t1, s.t2].filter(Boolean).join(' / ') : s.regels.join(' / '),
-      lettertype: s.tekst === 'geen' ? '' : s.letter, symbool: s.sym ? SYM[s.sym] + (s.symplek === 'foto' ? ' (in de foto)' : ' (bij de tekst)') : '',
+      lettertype: s.tekst === 'geen' ? '' : s.letter, symbool: s.sym ? SYM[s.sym] + (s.sym === 'eigen' ? ', zie upload' : '') + (s.symplek === 'foto' ? ' (in de foto)' : ' (bij de tekst)') : '',
       luxe: s.luxe ? s.luxe + ', ' + s.kleur + (s.luxenaam ? ', tekst: ' + s.luxenaam : '') : '', totaal: '€ ' + s.totaal });
-    if (TALLY) { location.href = TALLY + '?' + q.toString(); return; }
+    var doel = TALLY + '?' + q.toString();
+    if (TALLY && origineel && grootte > 9e6) {               // foto te groot voor het formulier (limiet 10 MB): kleinere versie bewaren
+      var mm = Math.min(1, 2800 / Math.max(origineel.width, origineel.height)), kc = document.createElement('canvas');
+      kc.width = Math.round(origineel.width * mm); kc.height = Math.round(origineel.height * mm);
+      kc.getContext('2d').drawImage(origineel, 0, 0, kc.width, kc.height);
+      kc.toBlob(function (blob) {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'foto-voor-bestelling.jpg'; document.body.appendChild(a); a.click(); a.remove();
+        m.style.display = 'block'; m.textContent = '';
+        var b = document.createElement('b'); b.textContent = 'Je foto was te groot voor het formulier (' + Math.round(grootte / 1e6) + ' MB). ';
+        m.appendChild(b); m.appendChild(document.createTextNode('Ik heb een kleinere versie op je toestel bewaard: "foto-voor-bestelling.jpg" (' + (blob.size / 1e6).toFixed(1) + ' MB). Kies die foto in het formulier. Voor de print maakt dat geen verschil. '));
+        var k = document.createElement('a'); k.href = doel; k.className = 'knop'; k.style.marginTop = '10px'; k.textContent = 'Naar het bestelformulier'; m.appendChild(k);
+      }, 'image/jpeg', 0.9);
+      return;
+    }
+    if (TALLY) { location.href = doel; return; }
     m.style.display = 'block'; m.textContent = '';
     var b = document.createElement('b'); b.textContent = 'Het bestelformulier komt er binnenkort. '; m.appendChild(b);
     m.appendChild(document.createTextNode('Jouw keuzes: ' + s.lijst.map(function (x) { return x[0]; }).join(' · ') + ' = € ' + s.totaal + '.'));
