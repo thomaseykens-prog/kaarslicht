@@ -293,7 +293,8 @@
 
       <div class="totaal">
         <ul id="regels"></ul>
-        <div class="som"><span>Totaal</span><span id="som">€ 15</span></div>
+        <div class="som" style="margin-bottom:6px"><span>Totaal</span><span id="som">€ 15</span></div>
+        <p class="klein" id="verzendregel" style="margin:0 0 14px"></p>
         <button class="knop" id="bestel" type="button">Bestel met deze keuzes</button>
         <div id="melding"></div>
       </div>
@@ -621,11 +622,11 @@
     if (s.aantal > 1) r.push([(s.aantal - 1) + ' extra ' + (s.aantal > 2 ? 'stuks' : 'stuk') + ' (elk € ' + extra + ', 20 % korting)', (s.aantal - 1) * extra]);
     if (s.cadeau) r.push(['Cadeau: kaartje met jouw boodschap', 0]);
     if (s.voorbeeld) r.push(['Mag als voorbeeld op de site (10 % korting)', -Math.round((stuk + (s.aantal - 1) * extra) * 0.1)]);
-    r.push(LEVER[s.lever]);   // verzending: geen korting op (Thomas 25/12, #66)
     var tot = 0, lijst = el('regels'); lijst.textContent = '';
     r.forEach(function (x, i) { tot += x[1]; var li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span');
       a.textContent = x[0]; b.textContent = x[1] < 0 ? '− € ' + (-x[1]) : x[1] ? (i ? '+ ' : '') + '€ ' + x[1] : 'gratis'; li.appendChild(a); li.appendChild(b); lijst.appendChild(li); });
     el('som').textContent = '€ ' + tot; el('balksom').textContent = '€ ' + tot; s.totaal = tot; s.lijst = r;
+    var lv = LEVER[s.lever]; el('verzendregel').textContent = lv[1] ? 'Verzending komt er nog bij: € ' + lv[1] + ' (' + (s.lever === 'punt' ? 'afhaalpunt' : 'aan huis') + ').' : 'Zelf ophalen: geen verzendkosten.';   // verzending niet in het totaal (Thomas 25/12, #66)
     return s;
   }
 
