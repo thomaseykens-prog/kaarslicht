@@ -123,6 +123,7 @@
   .sfeer { margin:44px auto 0; max-width:680px; }
   .sfeer img { width:100%; display:block; border-radius:22px; box-shadow:0 0 90px rgba(240,160,70,.28), 0 30px 70px rgba(0,0,0,.6); }
   .sfeer figcaption { color:var(--zacht); font-size:.9rem; margin-top:14px; }
+  #houder.kastje { padding:14px; border-radius:6px; } #houder.kastje #plaatje { display:none; } #houder.kastje #doek { border-radius:2px; }
   #balk { display:none; }
   @media (max-width:820px) {
     #balk { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:9; align-items:center; justify-content:space-between; gap:12px; padding:10px 16px calc(10px + env(safe-area-inset-bottom));
@@ -162,7 +163,8 @@
 
     <form id="keuzes" onsubmit="return false">
       <fieldset><legend>1. Maat</legend>
-        <div class="opties">
+        <span class="veld verborgen" id="nota-luxe" style="margin-top:0">Je koos de luxe versie. Die heeft een vaste maat: 12 x 15,6 cm, staand.</span>
+        <div class="opties" id="maat-opties">
           <label><input type="radio" name="maat" value="vierkant" checked><span>Vierkant 10 x 10 cm</span></label>
           <label><input type="radio" name="maat" value="staand"><span>Staand 13 x 18 cm</span></label>
           <label><input type="radio" name="maat" value="liggend"><span>Liggend 18 x 13 cm</span></label>
@@ -258,21 +260,19 @@
           </div>
         </div>
       </fieldset>
-      <fieldset><legend>6. Luxe versie <small>met ingebouwd LED-licht</small></legend>
+      <fieldset><legend>6. Luxe versie <small>fotokader met ingebouwd licht</small></legend>
         <div class="opties">
           <label><input type="radio" name="luxe" value="" checked><span>Zonder</span></label>
-          <label><input type="radio" name="luxe" value="voet"><span>Op een voet</span></label>
-          <label><input type="radio" name="luxe" value="kastje"><span>In een kastje</span></label>
+          <label><input type="radio" name="luxe" value="kader"><span>In een fotokader met licht</span></label>
         </div>
         <div id="vak-luxe" class="verborgen">
           <span class="veld">Kleur</span>
           <div class="opties kleur">
             <label><input type="radio" name="kleur" value="zwart" checked><span><i style="background:#1c1c1e"></i>Zwart</span></label>
-            <label><input type="radio" name="kleur" value="wit"><span><i style="background:#f4f2ee"></i>Wit</span></label>
             <label><input type="radio" name="kleur" value="hout"><span><i style="background:#a9794d"></i>Houtkleur</span></label>
             <label><input type="radio" name="kleur" value="grijs"><span><i style="background:#6b6e73"></i>Grijs</span></label>
           </div>
-          <label class="veld">Naam of tekst in de voorkant (mag leeg)<input type="text" id="luxenaam" maxlength="26" placeholder="bv. Voor altijd"></label>
+          <span class="veld">Een strak fotokader van 12 x 15,6 cm (staand) met warm licht erin en een steun achteraan. Stekker erin en de foto licht op. Een USB-C kabel en lader zijn niet inbegrepen: die van je gsm werkt. Nieuw, leverbaar vanaf januari.</span>
         </div>
       </fieldset>
       <fieldset><legend>7. Aantal en cadeau</legend>
@@ -328,7 +328,7 @@
     <tr><td>Voor buiten<small>weerbestendig materiaal, voor terras, raam of tuin</small></td><td>+ € 5</td></tr>
     <tr><td>Op maat<small>je kiest zelf breedte en hoogte, binnen 13 x 18 cm; tot 10 x 10 cm vanaf € 15, groter vanaf € 20</small></td><td>+ € 5</td></tr>
     <tr><td>Groter dan 13 x 18 cm<small>tot 24 x 24 cm, per begonnen 100 cm² extra (bv. 15 x 20 cm = + € 5, 24 x 24 cm = + € 20)</small></td><td>+ € 5</td></tr>
-    <tr><td>Luxe versie<small>voet of kastje in jouw kleur, ingebouwd LED-licht (USB) en doosje</small></td><td>+ € 30</td></tr>
+    <tr><td>Luxe versie<small>fotokader van 12 x 15,6 cm in jouw kleur, met ingebouwd warm licht en een steun; € 50 in totaal. USB-C kabel en lader niet inbegrepen</small></td><td>+ € 30</td></tr>
     <tr><td>Verzenden binnen België<small>naar een afhaalpunt € 7, aan huis € 9; zelf ophalen is gratis</small></td><td>+ € 7</td></tr>
     <tr><td>Meerdere stuks van dezelfde foto<small>vanaf het tweede stuk</small></td><td>− 20 %</td></tr>
     <tr><td>Jouw lithofaan als voorbeeld op deze pagina<small>tijdelijke startactie</small></td><td>− 10 %</td></tr>
@@ -336,10 +336,11 @@
 
   <h2>De luxe versie</h2>
   <div class="luxe">
-    <figure><img src="beelden/luxe-voet.jpg" alt="Lithofaan op een voet met ingebouwd licht"><figcaption><strong>Op een voet</strong>De foto staat in een voet met ingebouwd LED-licht. Stekker erin en hij licht op.</figcaption></figure>
-    <figure><img src="beelden/kastje-dicht.jpg" alt="Zwart kastje met een oplichtende lithofaan erin"><figcaption><strong>In een kastje</strong>De foto zit als een venster in een kastje, het licht zit binnenin. Stekker erin en hij licht op.</figcaption></figure>
-    <figure><img src="beelden/kastje-open.jpg" alt="Het kastje met het deksel omhoog, de foto schuift eruit"><figcaption><strong>Foto wisselen</strong>Deksel eraf en je schuift er een andere foto in.</figcaption></figure>
+    <figure><img src="beelden/paneel-voor.jpg" alt="Zwart fotokader met een oplichtende lithofaan erin"><figcaption><strong>Een fotokader met licht</strong>Je foto van 12 x 15,6 cm in een strak kader, met warm licht erin. Stekker erin en hij licht op.</figcaption></figure>
+    <figure><img src="beelden/paneel-open.jpg" alt="Het kader met het deksel omhoog, de foto schuift eruit"><figcaption><strong>Foto wisselen</strong>Deksel eraf en je schuift er een andere foto in.</figcaption></figure>
+    <figure><img src="beelden/paneel-achter.jpg" alt="Achterkant van het kader met een steun die openklapt"><figcaption><strong>Staat als een echt fotokader</strong>Achteraan klapt een steun open. Dichtgeklapt is het kader plat.</figcaption></figure>
   </div>
+  <p class="klein">De beelden van het kader zijn tekeningen van het ontwerp. Een USB-C kabel en lader zijn niet inbegrepen: die van je gsm werkt. Leverbaar vanaf januari.</p>
 
   <h2>Veelgestelde vragen</h2>
   <details><summary>Welke foto werkt het best?</summary><p>Een scherpe foto waarop het gezicht goed zichtbaar is. Een foto van je gsm is meestal prima. Stuur liefst het origineel en geen screenshot. Is de foto wat donker, dan kan ik dat vaak oplossen.</p></details>
@@ -429,13 +430,14 @@
   var cm = function (g) { return String(g).replace('.', ','); };
   function staat() {
     var s = { maat: kies('maat'), plek: kies('plek'), tekst: kies('tekst'), letter: kies('letter'), sym: kies('sym'), symplek: kies('symplek'),
-              luxe: kies('luxe'), kleur: kies('kleur'), luxenaam: el('luxenaam').value.trim(), regels: [] };
+              luxe: kies('luxe'), kleur: kies('kleur'), luxenaam: '', regels: [] };
     if (s.tekst === 'naam') { s.t1 = el('t1').value.trim(); s.t2 = el('t2').value.trim(); }
     if (s.tekst === 'gedicht') s.regels = el('gedicht').value.split('\n').map(function (r) { return r.trim(); }).filter(Boolean).slice(0, 6);
     s.aantal = getal('aantal', 1, 20, 1); s.voorbeeld = el('voorbeeld').checked;
     if (s.maat === 'opmaat') { s.mb = getal('mb', 6, 24, 0.5); s.mh = getal('mh', 6, 24, 0.5); s.verh = s.mb / s.mh; s.opp = s.mb * s.mh;
       s.maatnaam = 'Op maat ' + cm(s.mb) + ' x ' + cm(s.mh) + ' cm'; }
     else { s.verh = VERH[s.maat]; s.opp = 0; s.maatnaam = MAAT[s.maat]; }
+    if (s.luxe) { s.verh = 0.75; s.opp = 0; s.maatnaam = 'Luxe fotokader 12 x 15,6 cm'; }      // luxe = vaste maat (lichtvlak 10,8 x 14,4 cm)
     s.kader = kies('kader'); s.fotos = kies('fotos'); s.sfeer = kies('sfeer'); s.cadeau = el('cadeau').checked; s.cadeautekst = el('cadeautekst').value.trim(); s.lever = kies('lever');
     if (s.fotos !== 'twee') actief = 1;
     if (s.tekst === 'datums') { s.d0 = el('d0').value.trim(); s.d1 = el('d1').value.trim(); s.d2 = el('d2').value.trim(); }
@@ -600,24 +602,25 @@
     el('vak-symplek').classList.toggle('verborgen', !s.sym);
     el('vak-eigen').classList.toggle('verborgen', s.sym !== 'eigen');
     el('vak-luxe').classList.toggle('verborgen', !s.luxe);
-    var h = el('houder'); h.className = s.luxe;
+    var h = el('houder'); h.className = s.luxe ? 'kastje' : '';
     if (s.luxe) { var k = KLEUR[s.kleur]; h.style.setProperty('--hk', k[0]); h.style.setProperty('--hl', k[1]); }
-    el('plaatje').textContent = s.luxe ? (s.luxenaam || ' ') : '';
-    el('vak-maat').classList.toggle('verborgen', s.maat !== 'opmaat');
+    el('plaatje').textContent = '';
+    el('nota-luxe').classList.toggle('verborgen', !s.luxe); el('maat-opties').classList.toggle('verborgen', !!s.luxe);
+    el('vak-maat').classList.toggle('verborgen', s.maat !== 'opmaat' || !!s.luxe);
     // prijs (Thomas 24/12): 10x10 = 15, 13x18 = 20; tekst, symbool, buiten elk +5; luxe +30; op maat binnen 13x18 +5; groter: +5 per begonnen 100 cm2 extra
     // aantal: vanaf het 2de stuk 20 % korting per stuk; 10 % korting als het ontwerp als voorbeeld gebruikt mag worden (startactie)
     var past = !s.opp || (Math.min(s.mb, s.mh) <= 13 && Math.max(s.mb, s.mh) <= 18);   // past binnen 13 x 18 (staand of liggend)?
     var groter = past ? 0 : 5 * Math.max(1, Math.ceil((s.opp - 234) / 100));
-    var klein = s.maat === 'vierkant' || (s.maat === 'opmaat' && s.mb <= 10 && s.mh <= 10);   // 10 x 10 (of kleiner) = 15, groter = 20 (Thomas 24/12)
+    var klein = !s.luxe && (s.maat === 'vierkant' || (s.maat === 'opmaat' && s.mb <= 10 && s.mh <= 10));   // 10 x 10 (of kleiner) = 15, groter = 20 (Thomas 24/12)
     var r = [[s.maatnaam, klein ? 15 : 20]];
-    if (s.maat === 'opmaat') r.push(['Op maat gemaakt', 5]);
+    if (s.maat === 'opmaat' && !s.luxe) r.push(['Op maat gemaakt', 5]);
     if (groter) r.push(['Groter dan 13 x 18 cm', groter]);
     if (s.plek === 'buiten') r.push(['Voor buiten', 5]);
     if (s.fotos === 'twee') r.push(["Twee foto's naast elkaar", 0]);
     if (s.kader !== 'recht') r.push(['Kader: ' + KADER[s.kader], 0]);
     if (s.tekst !== 'geen') r.push([s.tekst === 'gedicht' ? 'Gedicht' : s.tekst === 'datums' ? 'Naam + datums' : 'Naam + regel', 5]);
     if (s.sym) r.push([s.sym === 'eigen' ? 'Eigen symbool' : 'Symbool: ' + SYM[s.sym].toLowerCase(), s.sym === 'eigen' || s.tekst !== 'geen' ? 0 : 5]);   // symbool is gratis bij tekst (Thomas 24/12)
-    if (s.luxe) r.push(['Luxe: ' + (s.luxe === 'voet' ? 'op een voet' : 'in een kastje') + ', ' + s.kleur, 30]);
+    if (s.luxe) r.push(['Luxe: fotokader met licht, ' + s.kleur, 30]);
     var stuk = r.reduce(function (a, x) { return a + x[1]; }, 0), extra = Math.round(stuk * 0.8);
     if (s.aantal > 1) r.push([(s.aantal - 1) + ' extra ' + (s.aantal > 2 ? 'stuks' : 'stuk') + ' (elk € ' + extra + ', 20 % korting)', (s.aantal - 1) * extra]);
     if (s.cadeau) r.push(['Cadeau: kaartje met jouw boodschap', 0]);
@@ -713,7 +716,7 @@
       cadeau: s.cadeau ? 'ja' + (s.cadeautekst ? ', kaartje: ' + s.cadeautekst : '') : '',
       plek: s.plek, tekst: s.tekst === 'naam' ? [s.t1, s.t2].filter(Boolean).join(' / ') : s.tekst === 'datums' ? [s.d0, s.d1 && '★ ' + s.d1, s.d2 && '✝ ' + s.d2].filter(Boolean).join(' / ') : s.regels.join(' / '),
       lettertype: s.tekst === 'geen' ? '' : s.letter, symbool: s.sym ? SYM[s.sym] + (s.sym === 'eigen' ? ', zie upload' : '') + (s.symplek === 'foto' ? ' (in de foto)' : ' (bij de tekst)') : '',
-      luxe: s.luxe ? s.luxe + ', ' + s.kleur + (s.luxenaam ? ', tekst: ' + s.luxenaam : '') : '', totaal: '€ ' + s.totaal });
+      luxe: s.luxe ? 'fotokader met licht 12 x 15,6 cm, ' + s.kleur : '', totaal: '€ ' + s.totaal });
     var doel = TALLY + '?' + q.toString();
     if (TALLY && origineel && grootte > 9e6) {               // foto te groot voor het formulier (limiet 10 MB): kleinere versie bewaren
       var mm = Math.min(1, 2800 / Math.max(origineel.width, origineel.height)), kc = document.createElement('canvas');
