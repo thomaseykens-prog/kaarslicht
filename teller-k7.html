@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Teller kaarslicht</title>
+<style>body{margin:0;background:#110e0c;color:#f4ecdf;font-family:system-ui,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.5}main{max-width:560px;margin:0 auto;padding:24px}
+h1{font-family:Georgia,serif;font-weight:normal;margin:10px 0 4px}p{color:#b9ad9c;margin:6px 0 18px}.groot{display:flex;gap:14px;margin:18px 0}.vak{flex:1;background:#1b1613;border:1px solid #ffffff1c;border-radius:16px;padding:16px}
+.vak b{display:block;font-size:2.2rem;color:#f0b35a}.vak span{color:#b9ad9c;font-size:.9rem}table{width:100%;border-collapse:collapse}td{padding:9px 4px;border-bottom:1px solid #ffffff14}td:last-child{text-align:right;color:#f0b35a;font-weight:600}
+.balk{display:inline-block;height:10px;background:#f0b35a;border-radius:5px;vertical-align:middle;margin-right:8px}</style></head><body><main>
+<h1>Bezoekers van je pagina</h1>
+<p>Geteld sinds 27 december 2026. Dit toestel telt vanaf nu niet meer mee als bezoeker.</p>
+<div class="groot"><div class="vak"><b id="totaal">…</b><span>bezoeken in totaal</span></div><div class="vak"><b id="bestel">…</b><span>keer op "Bestel" geklikt</span></div></div>
+<table id="dagen"></table>
+<p style="margin-top:18px">Een bezoek = iemand die de pagina opent. Wie dezelfde dag terugkomt in een nieuw tabblad, telt opnieuw.</p>
+<script>
+localStorage.setItem('kl_ikzelf', '1');
+var B = 'https://abacus.jasoncameron.dev/get/kaarslicht-b7k3q9/';
+function haal(k) { return fetch(B + k).then(function (r) { return r.ok ? r.json() : { value: 0 }; }).then(function (j) { return j.value || 0; }).catch(function () { return 0; }); }
+haal('totaal').then(function (v) { document.getElementById('totaal').textContent = v; });
+haal('bestelknop').then(function (v) { document.getElementById('bestel').textContent = v; });
+var dagen = [], nu = new Date();
+for (var i = 0; i < 14; i++) { var d = new Date(nu); d.setUTCDate(d.getUTCDate() - i); dagen.push(d.toISOString().slice(0, 10)); }
+Promise.all(dagen.map(function (d) { return haal('dag-' + d); })).then(function (w) {
+  var mx = Math.max.apply(null, w.concat([1])), t = document.getElementById('dagen');
+  dagen.forEach(function (d, i) { var r = t.insertRow(), a = r.insertCell(), b = r.insertCell();
+    a.textContent = d.slice(8) + '/' + d.slice(5, 7); var s = document.createElement('span'); s.className = 'balk'; s.style.width = Math.round(120 * w[i] / mx) + 'px'; b.appendChild(s); b.appendChild(document.createTextNode(w[i])); });
+});
+</script></main></body></html>

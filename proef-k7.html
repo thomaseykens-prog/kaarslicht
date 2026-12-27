@@ -751,5 +751,17 @@
   } else teken();
 })();
 </script>
+<script>
+/* Bezoekersteller zonder cookies en zonder account (Thomas 27/12/2026): telt alleen een getal per dag, geen gegevens van bezoekers.
+   Eigen toestel niet meetellen: open 1 keer teller.html. Tests (?demo) en zoekrobots tellen niet mee. */
+(function () { try {
+  var NS = 'https://abacus.jasoncameron.dev/hit/kaarslicht-b7k3q9/', q = new URLSearchParams(location.search);
+  if (/proef|teller/.test(location.pathname) || q.has('demo') || localStorage.getItem('kl_ikzelf') || /bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent)) return;
+  var tel = function (k) { fetch(NS + k, { mode: 'cors', keepalive: true }).catch(function () {}); };
+  if (!sessionStorage.getItem('kl_geteld')) { sessionStorage.setItem('kl_geteld', '1'); tel('totaal'); tel('dag-' + new Date().toISOString().slice(0, 10)); }
+  var b = document.getElementById('bestel');
+  if (b) b.addEventListener('click', function () { if (!sessionStorage.getItem('kl_bestel')) { sessionStorage.setItem('kl_bestel', '1'); tel('bestelknop'); } }, true);
+} catch (e) {} })();
+</script>
 </body>
 </html>
