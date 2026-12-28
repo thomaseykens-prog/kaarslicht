@@ -171,7 +171,7 @@
 
     <form id="keuzes" onsubmit="return false">
       <fieldset><legend>1. Maat</legend>
-        <span class="veld verborgen" id="nota-luxe" style="margin-top:0">Je koos de luxe versie. Die heeft een vaste maat: 12 x 15,6 cm, staand.</span>
+        <span class="veld verborgen" id="nota-luxe" style="margin-top:0">Je koos de luxe versie. Die heeft een vaste maat: 12 x 15,6 cm, staand of liggend. Je kiest de richting bij stap 6.</span>
         <div class="opties" id="maat-opties">
           <label><input type="radio" name="maat" value="vierkant" checked><span>Vierkant 10 x 10 cm</span></label>
           <label><input type="radio" name="maat" value="staand"><span>Staand 13 x 18 cm</span></label>
@@ -274,13 +274,18 @@
           <label><input type="radio" name="luxe" value="kader"><span>In een fotokader met licht</span></label>
         </div>
         <div id="vak-luxe" class="verborgen">
+          <span class="veld">Richting van het kader</span>
+          <div class="opties">
+            <label><input type="radio" name="luxevorm" value="staand" checked><span>Staand 12 x 15,6 cm</span></label>
+            <label><input type="radio" name="luxevorm" value="liggend"><span>Liggend 15,6 x 12 cm</span></label>
+          </div>
           <span class="veld">Kleur</span>
           <div class="opties kleur">
             <label><input type="radio" name="kleur" value="zwart" checked><span><i style="background:#1c1c1e"></i>Zwart</span></label>
             <label><input type="radio" name="kleur" value="hout"><span><i style="background:#a9794d"></i>Houtkleur</span></label>
             <label><input type="radio" name="kleur" value="grijs"><span><i style="background:#6b6e73"></i>Grijs</span></label>
           </div>
-          <span class="veld">Een strak fotokader van 12 x 15,6 cm (staand) met warm licht erin en een steun achteraan. Stekker erin en de foto licht op. Een USB-C kabel en lader zijn niet inbegrepen: die van je gsm werkt. Nieuw, leverbaar vanaf januari.</span>
+          <span class="veld">Een strak fotokader van 12 x 15,6 cm, staand of liggend, met warm licht erin en een steun achteraan. Stekker erin en de foto licht op. Een USB-C kabel en lader zijn niet inbegrepen: die van je gsm werkt. Nieuw, leverbaar vanaf januari.</span>
         </div>
       </fieldset>
       <fieldset><legend>7. Aantal en cadeau</legend>
@@ -336,7 +341,7 @@
     <tr><td>Voor buiten<small>weerbestendig materiaal, voor terras, raam of tuin</small></td><td>+ € 5</td></tr>
     <tr><td>Op maat<small>je kiest zelf breedte en hoogte, binnen 13 x 18 cm; tot 10 x 10 cm vanaf € 15, groter vanaf € 20</small></td><td>+ € 5</td></tr>
     <tr><td>Groter dan 13 x 18 cm<small>tot 24 x 24 cm, per begonnen 100 cm² extra (bv. 15 x 20 cm = + € 5, 24 x 24 cm = + € 20)</small></td><td>+ € 5</td></tr>
-    <tr><td>Luxe versie<small>fotokader van 12 x 15,6 cm in jouw kleur, met ingebouwd warm licht en een steun; € 50 in totaal. USB-C kabel en lader niet inbegrepen</small></td><td>+ € 30</td></tr>
+    <tr><td>Luxe versie<small>fotokader van 12 x 15,6 cm, staand of liggend, in jouw kleur, met ingebouwd warm licht en een steun; € 50 in totaal. USB-C kabel en lader niet inbegrepen</small></td><td>+ € 30</td></tr>
     <tr><td>Verzenden binnen België<small>naar een afhaalpunt € 7, aan huis € 9; zelf ophalen is gratis</small></td><td>+ € 7</td></tr>
     <tr><td>Meerdere stuks van dezelfde foto<small>vanaf het tweede stuk</small></td><td>− 20 %</td></tr>
     <tr><td>Jouw lithofaan als voorbeeld op deze pagina<small>tijdelijke startactie</small></td><td>− 10 %</td></tr>
@@ -364,6 +369,7 @@
   <details><summary>Hoe lang duurt het?</summary><p>Meestal een paar dagen. Je krijgt eerst het voorbeeld, daarna duurt het printen 4 tot 6 uur.</p></details>
   <details><summary>Welk lichtje gebruik ik?</summary><p>Een LED-waxinelichtje of een klein LED-lampje achter het plaatje. Bij de luxe versie zit het licht ingebouwd.</p></details>
   <details><summary>Kan ik iets vragen dat hier niet bij staat?</summary><p>Ja. Een nog grotere maat, een andere vorm of een andere tekst: zet het bij je bestelling en ik bekijk het met je.</p></details>
+  <p class="klein" style="margin:22px 0 0"><em>Als jij het kan bedenken, kunnen wij het printen.</em> Heb je een eigen idee? Zet het bij je bestelling.</p>
   <div class="let-op"><b>Let op:</b> gebruik nooit een echte kaars. Het plaatje is van kunststof en kan smelten. Een LED-kaarsje geeft hetzelfde warme licht.</div>
   </div>
 
@@ -453,7 +459,7 @@
     if (s.maat === 'opmaat') { s.mb = getal('mb', 6, 24, 0.5); s.mh = getal('mh', 6, 24, 0.5); s.verh = s.mb / s.mh; s.opp = s.mb * s.mh;
       s.maatnaam = 'Op maat ' + cm(s.mb) + ' x ' + cm(s.mh) + ' cm'; }
     else { s.verh = VERH[s.maat]; s.opp = 0; s.maatnaam = MAAT[s.maat]; }
-    if (s.luxe) { s.verh = 0.75; s.opp = 0; s.maatnaam = 'Luxe fotokader 12 x 15,6 cm'; }      // luxe = vaste maat (lichtvlak 10,8 x 14,4 cm)
+    if (s.luxe) { var lig = kies('luxevorm') === 'liggend'; s.verh = lig ? 4 / 3 : 0.75; s.opp = 0; s.maatnaam = lig ? 'Luxe fotokader 15,6 x 12 cm, liggend' : 'Luxe fotokader 12 x 15,6 cm, staand'; }      // luxe = vaste maat (lichtvlak 10,8 x 14,4 cm)
     s.kader = kies('kader'); s.fotos = kies('fotos'); s.sfeer = kies('sfeer'); s.cadeau = el('cadeau').checked; s.cadeautekst = el('cadeautekst').value.trim(); s.lever = kies('lever');
     if (s.fotos !== 'twee') actief = 1;
     if (s.tekst === 'datums') { s.d0 = el('d0').value.trim(); s.d1 = el('d1').value.trim(); s.d2 = el('d2').value.trim(); }
@@ -732,7 +738,7 @@
       cadeau: s.cadeau ? 'ja' + (s.cadeautekst ? ', kaartje: ' + s.cadeautekst : '') : '',
       plek: s.plek, tekst: s.tekst === 'naam' ? [s.t1, s.t2].filter(Boolean).join(' / ') : s.tekst === 'datums' ? [s.d0, s.d1 && '★ ' + s.d1, s.d2 && '✝ ' + s.d2].filter(Boolean).join(' / ') : s.regels.join(' / '),
       lettertype: s.tekst === 'geen' ? '' : s.letter, symbool: s.sym ? SYM[s.sym] + (s.sym === 'eigen' ? ', zie upload' : '') + (s.symplek === 'foto' ? ' (in de foto)' : ' (bij de tekst)') : '',
-      luxe: s.luxe ? 'fotokader met licht 12 x 15,6 cm, ' + s.kleur : '', totaal: '€ ' + s.totaal });
+      luxe: s.luxe ? 'fotokader met licht, ' + (kies('luxevorm') === 'liggend' ? 'liggend 15,6 x 12 cm' : 'staand 12 x 15,6 cm') + ', ' + s.kleur : '', totaal: '€ ' + s.totaal });
     var doel = TALLY + '?' + q.toString();
     if (TALLY && origineel && grootte > 9e6) {               // foto te groot voor het formulier (limiet 10 MB): kleinere versie bewaren
       var mm = Math.min(1, 2800 / Math.max(origineel.width, origineel.height)), kc = document.createElement('canvas');
