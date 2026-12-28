@@ -129,7 +129,8 @@
   input[type=range] { accent-color:var(--goud); }
   .galerij { display:grid; grid-template-columns:repeat(4, minmax(0, 76px)); gap:8px; justify-content:center; margin-top:10px; }
   .galerij button { width:100%; aspect-ratio:1; padding:0; border:2px solid #3a3029; border-radius:12px; overflow:hidden; background:#1d1814 center/cover no-repeat; color:#f1e9dc; font:600 .7rem/1.2 inherit; cursor:pointer; display:flex; align-items:flex-end; }
-  .galerij button span { width:100%; background:rgba(0,0,0,.66); padding:3px 2px; }
+  .galerij button { position:relative; } .galerij button canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .galerij button span { position:relative; width:100%; background:rgba(0,0,0,.66); padding:3px 2px; }
   .galerij button.aan { border-color:#f0b35a; }
   #galbeeld { max-width:100%; max-height:66vh; border-radius:16px; display:block; margin:0 auto; }
   .galerij button:first-child { background:linear-gradient(160deg,#5a3d1c,#1d1814); }
@@ -647,20 +648,15 @@
     for (i = 0; i < 6; i += 2) { var ex = d[i] - mx, ey = d[i + 1] - my, n = Math.sqrt(ex * ex + ey * ey) || 1; c[i ? 'lineTo' : 'moveTo'](d[i] + ex / n * 1.2, d[i + 1] + ey / n * 1.2); }   // iets ruimer: geen naden
     c.closePath(); c.clip(); c.setTransform(X[0], Y[0], X[1], Y[1], X[2], Y[2]); c.drawImage(bron, 0, 0); c.restore();
   }
-  function galToon() {
-    if (!el('galerij')) return;
-    var vast = !!galSoort && galN > 0, b = el('galbeeld');
-    b.classList.toggle('verborgen', !vast); el('houder').style.display = vast ? 'none' : '';
-    [].forEach.call(el('galerij').children, function (k, n) { k.classList.toggle('aan', n === galN); });
-    if (!vast) return;
-    var x = GAL[galSoort][galN - 1], basis = galPlaat('beelden/' + x[0] + '.jpg'); if (!basis) return;     // tekent opnieuw zodra het beeld geladen is
+  function galTeken(b, x) {                                   // 1 galerijbeeld op doek b tekenen; false = beeld nog niet geladen
+    var basis = galPlaat('beelden/' + x[0] + '.jpg'); if (!basis) return false;
     var W = basis.naturalWidth, H = basis.naturalHeight, c = b.getContext('2d'), r = ROOSTER[x[0]], N = 7, i, j;
     b.width = W; b.height = H; c.drawImage(basis, 0, 0);
-    if (!x[2] || !r) return;
+    if (!x[2] || !r) return true;
     if (!beeld) {                                             // nog geen foto gekozen: leeg plaatje met een woordje
       c.font = 'italic ' + Math.round(W * 0.05) + 'px Georgia, serif'; c.textAlign = 'center'; c.fillStyle = 'rgba(90,60,25,.6)';
-      c.fillText('hier komt jouw foto', r[48] * W, r[49] * H); return; }
-    var masker = galPlaat('beelden/' + x[0] + '-m.png'); if (!masker) return;
+      c.fillText('hier komt jouw foto', r[48] * W, r[49] * H); return true; }
+    var masker = galPlaat('beelden/' + x[0] + '-m.png'); if (!masker) return false;
     var t = document.createElement('canvas'), tc = t.getContext('2d'), bw = scherm.width, bh = scherm.height;
     t.width = W; t.height = H;
     function P(i, j) { var q = 2 * (j * N + i); return [r[q] * W, r[q + 1] * H]; }
@@ -669,15 +665,31 @@
       galDriehoek(tc, scherm, [u0, v0, u1, v0, u1, v1], a.concat(b2, d)); galDriehoek(tc, scherm, [u0, v0, u1, v1, u0, v1], a.concat(d, e));
     }
     tc.globalCompositeOperation = 'destination-in'; tc.drawImage(masker, 0, 0, W, H);       // alleen waar het plaatje te zien is (niet achter de rand)
-    c.drawImage(t, 0, 0);
+    c.drawImage(t, 0, 0); return true;
+  }
+  var galWerk = document.createElement('canvas');
+  function galToon() {
+    if (!el('galerij')) return;
+    var vast = !!galSoort && galN > 0, b = el('galbeeld');
+    b.classList.toggle('verborgen', !vast); el('houder').style.display = vast ? 'none' : '';
+    if (!galSoort) return;
+    [].forEach.call(el('galerij').children, function (k, n) {  // de kleine beelden tonen ook de foto van de klant (Thomas 28/12)
+      k.classList.toggle('aan', n === galN);
+      var m = k.firstChild, mc = m.getContext('2d'), bron = scherm, z;
+      if (n > 0) { if (!galTeken(galWerk, GAL[galSoort][n - 1])) return; bron = galWerk; }
+      z = Math.max(m.width / bron.width, m.height / bron.height);                           // vullend, in het midden
+      mc.fillStyle = '#14110f'; mc.fillRect(0, 0, m.width, m.height);
+      mc.drawImage(bron, (m.width - bron.width * z) / 2, (m.height - bron.height * z) / 2, bron.width * z, bron.height * z);
+    });
+    if (vast) galTeken(b, GAL[galSoort][galN - 1]);
   }
   function galerij(s) {
     var g = el('galerij'), soort = s.luxe === 'kastje' ? 'kastje' : s.luxe ? (s.verh > 1 ? 'kaderl' : 'kader') : '';
     if (soort !== galSoort) {
       galSoort = soort; galN = 0; g.innerHTML = '';
       if (soort) [['', 'Jouw foto']].concat(GAL[soort]).forEach(function (x, n) {
-        var k = document.createElement('button'); k.type = 'button'; if (x[0]) k.style.backgroundImage = 'url(beelden/' + x[0] + '.jpg)';
-        k.innerHTML = '<span>' + x[1] + '</span>'; k.onclick = function () { galN = n; galToon(); }; g.appendChild(k); });
+        var k = document.createElement('button'); k.type = 'button';
+        k.innerHTML = '<canvas width="160" height="160"></canvas><span>' + x[1] + '</span>'; k.onclick = function () { galN = n; galToon(); }; g.appendChild(k); });
     }
     g.classList.toggle('verborgen', !soort); requestAnimationFrame(galToon);
   }
