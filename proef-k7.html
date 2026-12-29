@@ -87,6 +87,11 @@
   .luxe img { width:100%; display:block; }
   .luxe figcaption { padding:14px 16px; color:var(--zacht); font-size:.95rem; }
   .luxe figcaption strong { display:block; color:var(--tekst); }
+  .review { margin-top:12px; padding-top:12px; border-top:1px solid #ffffff1c; }
+  .review .sterren { color:#f0b35a; letter-spacing:2px; }
+  .review blockquote { margin:6px 0 8px; font:italic 1rem Georgia,serif; color:var(--tekst); }
+  .review .wie { font-size:.88rem; }
+  .review .echt { display:inline-block; margin-top:8px; font-size:.76rem; color:#9ad29a; border:1px solid #2f5a39; border-radius:99px; padding:2px 10px; }
   details { border-bottom:1px solid var(--lijn); padding:14px 0; }
   summary { cursor:pointer; font-weight:600; }
   details p { color:var(--zacht); margin:8px 0 0; }
@@ -881,6 +886,26 @@
   var b = document.getElementById('bestel');
   if (b) b.addEventListener('click', function () { if (!sessionStorage.getItem('kl_bestel')) { sessionStorage.setItem('kl_bestel', '1'); tel('bestelknop'); } }, true);
 } catch (e) {} })();
+</script>
+<script>
+/* Reviews van echte klanten onder hun eigen voorbeeld (thuis-tools #77, Thomas 29/12/2026).
+   Alleen reviews die binnenkwamen via het reviewformulier (tools/tally_review.py), met het vinkje 'mag op de site', en na het ja van Thomas.
+   Nooit zelf iets schrijven of aanpassen. Een voorbeeld zonder review blijft gewoon zoals het is.
+   Een review toevoegen = 1 regel: 'bestandsnaam van de foto': { sterren: 5, tekst: '...', naam: 'Voornaam', plaats: 'Gemeente' } */
+(function () {
+  var REVIEWS = {
+  };
+  [].forEach.call(document.querySelectorAll('.luxe figure img'), function (im) {
+    var r = REVIEWS[(im.getAttribute('src') || '').split('/').pop().split('?')[0]]; if (!r || !r.tekst) return;
+    var n = Math.max(1, Math.min(5, Math.round(r.sterren || 5))), d = document.createElement('div'); d.className = 'review';
+    var st = document.createElement('div'); st.className = 'sterren'; st.textContent = '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); st.setAttribute('aria-label', n + ' van 5 sterren');
+    var q = document.createElement('blockquote'); q.textContent = '“' + r.tekst + '”';
+    var w = document.createElement('div'); w.className = 'wie'; w.textContent = r.naam + (r.plaats ? ', ' + r.plaats : '');
+    var e = document.createElement('span'); e.className = 'echt'; e.textContent = '✓ echte bestelling';
+    d.appendChild(st); d.appendChild(q); d.appendChild(w); d.appendChild(e);
+    (im.parentNode.querySelector('figcaption') || im.parentNode).appendChild(d);
+  });
+})();
 </script>
 </body>
 </html>
