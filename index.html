@@ -893,6 +893,7 @@
    Een review toevoegen = 1 regel: 'bestandsnaam van de foto': { sterren: 5, tekst: '...', naam: 'Voornaam', plaats: 'Gemeente' } */
 (function () {
   var REVIEWS = {
+    'voorbeeld-bono.jpg': { sterren: 5, tekst: 'Volledig inorde. Beter zoals ik het me had ingebeeld. Zeker aan te raden. Prijs kwaliteit is perfect.', naam: 'Wytse', plaats: 'Wijnegem' }   // review 29/12/2026 via het formulier, vinkje 'mag op de site', ja van Thomas 29/12
   };
   [].forEach.call(document.querySelectorAll('.luxe figure img'), function (im) {
     var r = REVIEWS[(im.getAttribute('src') || '').split('/').pop().split('?')[0]]; if (!r || !r.tekst) return;
