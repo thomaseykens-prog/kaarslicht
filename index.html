@@ -211,6 +211,13 @@
           <label><input type="radio" name="kader" value="ovaal"><span>Ovaal</span></label>
           <label><input type="radio" name="kader" value="hart"><span>Hart</span></label>
         </div>
+        <div id="vak-kadersamen" class="verborgen">
+          <span class="veld">Vorm bij twee foto's</span>
+          <div class="opties">
+            <label><input type="radio" name="kadersamen" value="samen" checked><span>Eén vorm over beide foto's</span></label>
+            <label><input type="radio" name="kadersamen" value="apart"><span>Elke foto apart</span></label>
+          </div>
+        </div>
         <span class="veld">Sfeer van de foto</span>
         <div class="opties">
           <label><input type="radio" name="sfeer" value="gewoon" checked><span>Gewoon</span></label>
@@ -475,7 +482,8 @@
     else { s.verh = VERH[s.maat]; s.opp = 0; s.maatnaam = MAAT[s.maat]; }
     if (s.luxe === 'kastje') { s.verh = 1; s.opp = 0; s.maatnaam = 'Luxe kastje 10 x 10 cm'; }
     else if (s.luxe) { var lig = kies('luxevorm') === 'liggend'; s.verh = lig ? 4 / 3 : 0.75; s.opp = 0; s.maatnaam = lig ? 'Luxe fotokader 15,6 x 12 cm, liggend' : 'Luxe fotokader 12 x 15,6 cm, staand'; }      // luxe = vaste maat (lichtvlak 10,8 x 14,4 cm)
-    s.kader = kies('kader'); s.fotos = kies('fotos'); s.sfeer = kies('sfeer'); s.cadeau = el('cadeau').checked; s.cadeautekst = el('cadeautekst').value.trim(); s.lever = kies('lever');
+    s.kader = kies('kader'); s.fotos = kies('fotos'); s.samen = kies('kadersamen') !== 'apart';   // twee foto's: 1 vorm over beide (standaard, tip van een tester 29/12, #75) of elke foto apart
+     s.sfeer = kies('sfeer'); s.cadeau = el('cadeau').checked; s.cadeautekst = el('cadeautekst').value.trim(); s.lever = kies('lever');
     if (s.fotos !== 'twee') actief = 1;
     if (s.tekst === 'datums') { s.d0 = el('d0').value.trim(); s.d1 = el('d1').value.trim(); s.d2 = el('d2').value.trim(); }
     s.heeftTekst = s.tekst === 'naam' ? !!(s.t1 || s.t2) : s.tekst === 'datums' ? !!(s.d0 || s.d1 || s.d2) : s.regels.length > 0;
@@ -563,7 +571,7 @@
     }
     ctx.putImageData(d, 0, 0);
     if (tus) { ctx.fillStyle = '#000'; ctx.fillRect(rand + hw, rand, tus, fh); }
-    if (s.kader !== 'recht') vakken.forEach(function (k) { kader(s.kader, k[0], rand, k[1], fh); });
+    if (s.kader !== 'recht') { if (twee && s.samen) kader(s.kader, rand, rand, fw, fh); else vakken.forEach(function (k) { kader(s.kader, k[0], rand, k[1], fh); }); }
     if (s.sym && s.symplek === 'foto') symbool(s.sym, rand + fw - B * 0.105, rand + B * 0.105, B * 0.06, '#fff', '#000');
     d = ctx.getImageData(0, 0, B, H); p = d.data;
     var lx = B / 2, ly = H * 0.56, ls = 2 * Math.pow(0.46 * Math.max(B, H), 2), plat = !!s.luxe;   // lampje zit achter het midden
@@ -702,6 +710,7 @@
     el('vak-naam').classList.toggle('verborgen', s.tekst !== 'naam');
     el('vak-datums').classList.toggle('verborgen', s.tekst !== 'datums');
     el('vak-foto2').classList.toggle('verborgen', s.fotos !== 'twee');
+    el('vak-kadersamen').classList.toggle('verborgen', s.fotos !== 'twee' || s.kader === 'recht');
     el('vak-cadeau').classList.toggle('verborgen', !s.cadeau);
     el('vak-gedicht').classList.toggle('verborgen', s.tekst !== 'gedicht');
     el('vak-letter').classList.toggle('verborgen', s.tekst === 'geen');
@@ -820,7 +829,7 @@
     var q = new URLSearchParams({ maat: s.maatnaam, aantal: String(s.aantal), voorbeeld: s.voorbeeld ? 'ja, mag als voorbeeld op de site (10 % korting)' : '',
       uitsnede: beeld ? 'zoom=' + zoom.toFixed(2) + ' x=' + ox.toFixed(3) + ' y=' + oy.toFixed(3) + ' verh=' + (s.verh * (s.fotos === 'twee' ? 0.4926 : 1)).toFixed(4) +
         (s.fotos === 'twee' && beeld2 ? ' | foto 2 (rechts): zoom=' + z2.toFixed(2) + ' x=' + ox2.toFixed(3) + ' y=' + oy2.toFixed(3) + ' verh=' + (s.verh * 0.4926).toFixed(4) : '') : '',
-      kader: (s.fotos === 'twee' ? "twee foto's naast elkaar, " : '') + (KADER[s.kader] || 'recht'), sfeer: s.sfeer === 'gewoon' ? '' : s.sfeer === 'zacht' ? 'zachter' : 'meer contrast',
+      kader: (s.fotos === 'twee' ? "twee foto's naast elkaar, " : '') + (KADER[s.kader] || 'recht') + (s.fotos === 'twee' && s.kader !== 'recht' ? (s.samen ? ', 1 vorm over beide' : ', per foto apart') : ''), sfeer: s.sfeer === 'gewoon' ? '' : s.sfeer === 'zacht' ? 'zachter' : 'meer contrast',
       levering: LEVER[s.lever][0] + (LEVER[s.lever][1] ? ' (€ ' + LEVER[s.lever][1] + ')' : ''),
       cadeau: s.cadeau ? 'ja' + (s.cadeautekst ? ', kaartje: ' + s.cadeautekst : '') : '',
       plek: s.plek, tekst: s.tekst === 'naam' ? [s.t1, s.t2].filter(Boolean).join(' / ') : s.tekst === 'datums' ? [s.d0, s.d1 && '★ ' + s.d1, s.d2 && '✝ ' + s.d2].filter(Boolean).join(' / ') : s.regels.join(' / '),
