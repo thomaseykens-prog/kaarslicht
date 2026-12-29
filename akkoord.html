@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Je voorbeeld - Je geliefde bij kaarslicht</title>
+<style>
+  body { margin:0; background:#14110f; color:#f1e9dc; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.55; font-size:17px; }
+  main { max-width:520px; margin:0 auto; padding:22px 18px 60px; }
+  h1 { font-family:Georgia,serif; font-weight:normal; font-size:1.7rem; margin:8px 0 14px; text-align:center; color:#f0b35a; }
+  .merk { text-align:center; font-family:Georgia,serif; color:#f0b35a; font-size:1rem; margin:0; }
+  img { display:block; width:100%; border-radius:14px; margin:0 0 16px; }
+  .vak { background:#ffffff0d; border:1px solid rgba(240,179,90,.4); border-radius:16px; padding:16px 18px; margin:0 0 16px; }
+  .vak p { margin:0 0 8px; } .vak p:last-child { margin:0; }
+  iframe { width:100%; border:0; display:block; background:#fff; border-radius:12px; }
+  .uitleg { margin:0 0 10px; }
+  .link { display:block; width:100%; background:none; border:0; color:#f0b35a; font:inherit; text-decoration:underline; cursor:pointer; padding:14px 0; text-align:center; }
+  .groot { font-size:1.25rem; font-weight:700; color:#f0b35a; }
+  .weg { display:none; }
+  small { color:#b9ad9c; }
+</style></head><body><main>
+<p class="merk">Je geliefde bij kaarslicht</p>
+<h1 id="kop">Je voorbeeld</h1>
+<img id="vb" class="weg" alt="Voorbeeld van je lithofaan met licht erachter">
+<div class="vak" id="samen"><p id="oms"></p><p id="prijs"></p></div>
+
+<div id="stap-ja">
+  <p class="uitleg"><b>Tevreden over je voorbeeld?</b> Tik op <b>Verzenden</b> om te bevestigen. Je hoeft niets in te vullen.</p>
+  <iframe id="f-ja" title="Bevestig je bestelling" height="96" loading="eager"></iframe>
+  <button class="link" id="naar-anders" type="button">Ik wil nog iets aanpassen</button>
+</div>
+<div id="stap-anders" class="weg">
+  <iframe id="f-anders" title="Wat wil je anders" height="300"></iframe>
+  <button class="link" id="naar-ja" type="button">Toch goed zo? Terug naar bevestigen</button>
+</div>
+
+<div id="klaar-ja" class="weg">
+  <div class="vak"><p class="groot">Bedankt! Je bestelling is bevestigd.</p><p>Ik begin met printen zodra je betaling binnen is.</p></div>
+  <div class="vak" id="betaal">
+    <p><b>Zo betaal je</b></p>
+    <p>Bedrag: <b id="b-bedrag"></b></p>
+    <p>Rekeningnummer: <b id="b-iban"></b><br><small>op naam van Thomas Eykens</small></p>
+    <p>Mededeling: <b id="b-med"></b></p>
+    <p><small>Liever Payconiq? Antwoord op de mail, dan stuur ik je een link. Dat kan tot 24 uur duren.</small></p>
+  </div>
+</div>
+<div id="klaar-anders" class="weg">
+  <div class="vak"><p class="groot">Bedankt, ik heb het goed ontvangen.</p><p>Ik pas het aan en mail je een nieuw voorbeeld.</p></div>
+</div>
+<p style="text-align:center"><small>Vragen? Antwoord gewoon op de mail.</small></p>
+</main>
+<script>
+(function () {
+  var JA = 'Yjrdjz', ANDERS = 'Dq5eqX', q = new URLSearchParams(location.search), el = function (i) { return document.getElementById(i); };
+  var ref = q.get('ref') || '', naam = q.get('n') || '', bedrag = q.get('b') || '', oms = q.get('o') || '', vb = q.get('v') || '', iban = q.get('i') || '', med = q.get('m') || '';
+  if (naam) el('kop').textContent = 'Je voorbeeld, ' + naam;
+  if (/^voorbeeld\/[a-z0-9-]+\.jpg$/.test(vb)) { el('vb').src = '/' + vb; el('vb').classList.remove('weg'); }     // alleen eigen voorbeelden tonen
+  el('oms').textContent = oms; el('prijs').textContent = bedrag ? 'Prijs: € ' + bedrag : '';
+  if (!oms && !bedrag) el('samen').classList.add('weg');
+  var mee = new URLSearchParams({ ref: ref, naam: naam, bedrag: bedrag, hideTitle: '1', alignLeft: '1' }).toString();
+  el('f-ja').src = 'https://tally.so/embed/' + JA + '?' + mee;
+  function wissel(anders) {
+    if (anders && !el('f-anders').src) el('f-anders').src = 'https://tally.so/embed/' + ANDERS + '?' + mee;
+    el('stap-ja').classList.toggle('weg', anders); el('stap-anders').classList.toggle('weg', !anders);
+  }
+  el('naar-anders').onclick = function () { wissel(true); }; el('naar-ja').onclick = function () { wissel(false); };
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/([a-z0-9-]+\.)?tally\.so$/.test(e.origin)) return;
+    var d = e.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
+    if (!d || !d.event) return;
+    var vanJa = e.source === el('f-ja').contentWindow;
+    if (d.event !== 'Tally.FormSubmitted') return;
+    el('stap-ja').classList.add('weg'); el('stap-anders').classList.add('weg'); el('samen').classList.add('weg');
+    if (vanJa) {
+      el('b-bedrag').textContent = bedrag ? '€ ' + bedrag : 'zie de mail'; el('b-iban').textContent = iban; el('b-med').textContent = med || ('Lithofaan ' + naam);
+      if (!iban) el('betaal').classList.add('weg');
+      el('klaar-ja').classList.remove('weg'); el('kop').textContent = 'Bevestigd';
+    } else { el('klaar-anders').classList.remove('weg'); el('kop').textContent = 'Ontvangen'; }
+    window.scrollTo(0, 0);
+  });
+})();
+</script>
+</body></html>
