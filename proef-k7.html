@@ -176,6 +176,7 @@
       <div class="knoppen">
         <label class="kies"><input type="file" id="foto" accept="image/*">Kies een foto</label>
         <button class="schakel" id="licht" type="button">Licht uit</button>
+        <button class="schakel" id="kleur" type="button">In kleur (test)</button>
       </div>
       <div class="podium" id="podium">
         <div id="houder"><canvas id="doek" width="800" height="800"></canvas><div id="plaatje"></div></div><canvas id="galbeeld" class="verborgen" role="img" aria-label="Je keuze uit een andere hoek"></canvas>
@@ -520,7 +521,7 @@
         if (!k[2]) { ctx.fillStyle = '#6a6a6a'; ctx.fillRect(k[0], rand, k[1], fh); ctx.fillStyle = '#e6e6e6'; ctx.font = Math.round(B * 0.034) + 'px Georgia';
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('Kies de tweede foto', k[0] + k[1] / 2, rand + fh / 2, k[1] * 0.9); return; }
         var sc = Math.max(k[1] / k[2].width, fh / k[2].height) * k[3], bw = k[1] / sc, bh = fh / sc;
-        ctx.filter = 'grayscale(1)';
+        ctx.filter = window.KLEURTEST ? 'none' : 'grayscale(1)';
         ctx.drawImage(k[2], (k[2].width - bw) / 2 * (1 - k[4]), (k[2].height - bh) / 2 * (1 - k[5]), bw, bh, k[0], rand, k[1], fh);
         ctx.filter = 'none';
       });
@@ -565,6 +566,8 @@
     }
     // contrast van het fotodeel oprekken, dan omzetten naar licht door kunststof
     var d = ctx.getImageData(0, 0, B, H), p = d.data, lo = 0, hi = 255, i, x, y;
+    var kl = (window.KLEURTEST && beeld) ? new Uint8ClampedArray(p) : null;   // test: foto in kleur (thuis-tools #74, alleen proefpagina)
+    if (kl) for (i = 0; i < p.length; i += 4) p[i] = Math.round(0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2]);
     if (beeld) {
       var hist = new Array(256).fill(0), n = 0;
       for (y = rand; y < rand + fh; y += 3) for (x = rand; x < rand + fw; x += 3) { hist[p[(y * B + x) * 4]]++; n++; }
@@ -588,8 +591,12 @@
     for (i = 0; i < p.length; i += 4) {
       var g = p[i] / 255;
       if (aan) { var l = Math.exp(-(1 - g) * 2.64);
-        if (!plat) { var px = (i / 4) % B - lx, py = Math.floor(i / 4 / B) - ly; l *= 0.5 + 0.62 * Math.exp(-(px * px + py * py) / ls); if (l > 1) l = 1; } p[i] = 255 * l; p[i + 1] = 214 * l; p[i + 2] = 160 * l; }
-      else { var w = 240 - g * 22; p[i] = w; p[i + 1] = w; p[i + 2] = w - 4; }
+        if (!plat) { var px = (i / 4) % B - lx, py = Math.floor(i / 4 / B) - ly; l *= 0.5 + 0.62 * Math.exp(-(px * px + py * py) / ls); if (l > 1) l = 1; } var qx = (i / 4) % B, qy = Math.floor(i / 4 / B), ink = kl && qx >= rand && qx < rand + fw && qy >= rand && qy < rand + fh, km = ink ? Math.max(kl[i], kl[i + 1], kl[i + 2], 1) : 1;
+        if (ink) { var kh = Math.pow(l, 0.8); p[i] = 255 * kh * (0.3 + 0.7 * kl[i] / km); p[i + 1] = 236 * kh * (0.3 + 0.7 * kl[i + 1] / km); p[i + 2] = 205 * kh * (0.3 + 0.7 * kl[i + 2] / km); }
+        else { p[i] = 255 * l; p[i + 1] = 214 * l; p[i + 2] = 160 * l; } }
+      else { var w = 240 - g * 22, ux = (i / 4) % B, uy = Math.floor(i / 4 / B);
+        if (kl && ux >= rand && ux < rand + fw && uy >= rand && uy < rand + fh) { var um = Math.max(kl[i], kl[i + 1], kl[i + 2], 1); p[i] = w * (0.78 + 0.22 * kl[i] / um); p[i + 1] = w * (0.78 + 0.22 * kl[i + 1] / um); p[i + 2] = w * (0.78 + 0.22 * kl[i + 2] / um); }
+        else { p[i] = w; p[i + 1] = w; p[i + 2] = w - 4; } }
     }
     ctx.putImageData(d, 0, 0);
     toneel(s, H);
@@ -822,6 +829,7 @@
   [['mb', 6, 24, 0.5], ['mh', 6, 24, 0.5], ['aantal', 1, 20, 1]].forEach(function (g) {   // na het typen de echte (begrensde) waarde tonen
     el(g[0]).addEventListener('change', function () { this.value = getal(g[0], g[1], g[2], g[3]); teken(); }); });
   el('zoom').addEventListener('input', function () { if (actief === 2) z2 = parseFloat(this.value); else zoom = parseFloat(this.value); teken(); });
+  el('kleur').addEventListener('click', function () { window.KLEURTEST = !window.KLEURTEST; this.textContent = window.KLEURTEST ? 'Wit (gewoon)' : 'In kleur (test)'; teken(); });
   el('licht').addEventListener('click', function () {
     aan = !aan; this.textContent = aan ? 'Licht uit' : 'Licht aan';
     el('podium').classList.toggle('uit', !aan); teken();
