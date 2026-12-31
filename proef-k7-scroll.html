@@ -1,0 +1,47 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Proef: scrollen = licht aan | Je geliefde bij kaarslicht</title>
+<style>
+:root{--diep:#110e0c;--vlak:#1b1613;--tekst:#f4ecdf;--zacht:#b9ad9c;--goud:#f0b35a;--lijn:#3a3029}
+*{box-sizing:border-box}html,body{margin:0;background:var(--diep);color:var(--tekst);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.rol{height:420vh;position:relative}
+.vast{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+canvas{height:100%;width:auto;max-width:none;flex:none;aspect-ratio:3/4;display:block}
+.tekst{position:absolute;left:0;right:0;bottom:9vh;text-align:center;padding:0 22px;font-family:Georgia,serif;font-size:clamp(24px,5.2vw,44px);line-height:1.2;opacity:0;transition:opacity .35s;text-shadow:0 2px 18px #000,0 0 4px #000;pointer-events:none}
+.tekst small{display:block;font-family:system-ui,sans-serif;font-size:clamp(15px,2.6vw,19px);color:var(--zacht);margin-top:10px}
+.tekst.aan{opacity:1}
+.wijs{position:absolute;top:18px;left:0;right:0;text-align:center;color:var(--zacht);font-size:15px;transition:opacity .4s}
+.balk{position:absolute;left:0;bottom:0;height:3px;background:var(--goud);width:0}
+.na{padding:9vh 22px 14vh;text-align:center;max-width:640px;margin:auto}
+.na h2{font-family:Georgia,serif;font-size:clamp(26px,5vw,40px);margin:0 0 14px}
+.na p{color:var(--zacht);font-size:18px;line-height:1.5}
+.knop{display:inline-block;margin-top:22px;background:var(--goud);color:#1b1307;font-weight:700;font-size:20px;padding:16px 28px;border-radius:14px;text-decoration:none}
+</style></head><body>
+<div class="rol" id="rol"><div class="vast">
+  <canvas id="c" width="720" height="960" aria-label="Het fotokader schuift in elkaar en het licht gaat aan"></canvas>
+  <div class="wijs" id="wijs">Scrol naar beneden</div>
+  <div class="tekst" data-van="0" data-tot="0.30">Een wit plaatje.<small>Zonder licht zie je bijna niets.</small></div>
+  <div class="tekst" data-van="0.34" data-tot="0.64">Ik zet het voor je in elkaar.<small>Thuis geprint, stuk voor stuk.</small></div>
+  <div class="tekst" data-van="0.80" data-tot="1.01">Licht aan. Daar is ze.<small>Van je eigen foto.</small></div>
+  <div class="balk" id="balk"></div>
+</div></div>
+<div class="na"><h2>Een dierbare foto, zichtbaar in het licht</h2>
+<p>Kies een foto, stel hem samen zoals jij wilt en bekijk meteen het resultaat en de prijs.</p>
+<a class="knop" href="./#samenstellen">Stel de jouwe samen</a></div>
+<script>
+(function(){
+  var N=48, c=document.getElementById('c'), x=c.getContext('2d'), rol=document.getElementById('rol'), balk=document.getElementById('balk'), wijs=document.getElementById('wijs');
+  var teksten=[].slice.call(document.querySelectorAll('.tekst')), b=[], nu=-1, klaar=0;
+  function pad(i){return 'proef-k7-scroll/b'+('00'+i).slice(-3)+'.jpg'}
+  function teken(i){ if(b[i]&&b[i].complete&&b[i].naturalWidth){x.drawImage(b[i],0,0,c.width,c.height);nu=i} }
+  function stand(){
+    var r=rol.getBoundingClientRect(), tot=rol.offsetHeight-window.innerHeight, p=Math.min(1,Math.max(0,-r.top/tot));
+    var i=Math.round(p*(N-1)); if(i!==nu) teken(i);
+    balk.style.width=(p*100)+'%'; wijs.style.opacity=p<0.03?1:0;
+    teksten.forEach(function(t){t.classList.toggle('aan',p>=+t.dataset.van&&p<+t.dataset.tot)});
+  }
+  for(var i=0;i<N;i++){(function(i){var im=new Image();im.onload=function(){klaar++;if(i===0||klaar===N)stand()};im.src=pad(i);b[i]=im})(i)}
+  var bezig=false; function vraag(){if(!bezig){bezig=true;requestAnimationFrame(function(){bezig=false;stand()})}}
+  addEventListener('scroll',vraag,{passive:true}); addEventListener('resize',vraag);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){rol.style.height='100vh';b[N-1].onload=function(){teken(N-1)};teksten[2].classList.add('aan')}
+})();
+</script></body></html>
