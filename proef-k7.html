@@ -342,7 +342,7 @@
   <h2>Echte voorbeelden</h2>
   <div class="luxe">
     <figure><img src="beelden/voorbeeld-bono.jpg" alt="Geprinte lithofaan van een hond naast een bloempot, met de naam Bono en een pootje, met licht erachter"><figcaption><strong>Je huisdier met naam</strong>Bono, met een pootje naast de tekst. Gemaakt voor een klant.</figcaption></figure>
-    <figure><img src="beelden/voorbeeld-zoe.jpg" alt="Geprinte lithofaan met twee foto's naast elkaar van een koppel, met de tekst Love isn't perfect, it's real, met licht erachter"><figcaption><strong>Twee foto's naast elkaar</strong>Samen in één lithofaan, met jullie eigen zin eronder. Gemaakt voor een klant.</figcaption></figure>
+    <figure><img src="beelden/voorbeeld-zoe.jpg?v=2" alt="Geprinte lithofaan met twee foto's naast elkaar van een koppel, met de tekst Love isn't perfect, it's real, met licht erachter"><figcaption><strong>Twee foto's naast elkaar</strong>Samen in één lithofaan, met jullie eigen zin eronder. Gemaakt voor een klant.</figcaption></figure>
     <figure><img src="beelden/voorbeeld-marie.jpg" alt="Lithofaan van een kind met een kat, met licht erachter"><figcaption><strong>Een mooi moment</strong>Ook gewoon een foto zonder tekst wordt een warm lichtje.</figcaption></figure>
     <figure><img src="beelden/voorbeeld-hond-lachend.jpg" alt="Lithofaan van een lachende hond in het gras, met licht erachter"><figcaption><strong>Je hond zoals hij is</strong>Elk haartje en elk grassprietje komt mee in het licht.</figcaption></figure>
     <figure><img src="beelden/voorbeeld-hond-hoed.jpg" alt="Lithofaan van een hond met een hoedje op, met licht erachter"><figcaption><strong>Die ene gekke foto</strong>Ook de foto waar iedereen om lacht, verdient een plekje.</figcaption></figure>
@@ -903,7 +903,8 @@
    Een review toevoegen = 1 regel: 'bestandsnaam van de foto': { sterren: 5, tekst: '...', naam: 'Voornaam', plaats: 'Gemeente' } */
 (function () {
   var REVIEWS = {
-    'voorbeeld-bono.jpg': { sterren: 5, tekst: 'Volledig inorde. Beter zoals ik het me had ingebeeld. Zeker aan te raden. Prijs kwaliteit is perfect.', naam: 'Wytse', plaats: 'Wijnegem' }   // review 29/12/2026 via het formulier, vinkje 'mag op de site', ja van Thomas 29/12
+    'voorbeeld-bono.jpg': { sterren: 5, tekst: 'Volledig inorde. Beter zoals ik het me had ingebeeld. Zeker aan te raden. Prijs kwaliteit is perfect.', naam: 'Wytse', plaats: 'Wijnegem' },   // review 29/12/2026 via het formulier, vinkje 'mag op de site', ja van Thomas 29/12
+    'voorbeeld-zoe.jpg': { sterren: 5, tekst: 'Top! Goed product en goede service', naam: 'Zoe', plaats: '' }   // review 30/12/2026 via het formulier; gaf bij de bestelling toestemming voor de foto als voorbeeld (regel Thomas 31/12), ja van Thomas 31/12
   };
   [].forEach.call(document.querySelectorAll('.luxe figure img'), function (im) {
     var r = REVIEWS[(im.getAttribute('src') || '').split('/').pop().split('?')[0]]; if (!r || !r.tekst) return;
