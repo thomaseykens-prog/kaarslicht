@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Filmpje licht uit, licht aan</title>
+<!-- Hulpje voor Thomas (31/12/2026, #74): het scherm is eerst donker, telt af en gaat dan zacht aan als warm licht. Zo filmt hij 'licht uit, licht aan' zonder iets aan te raken. Verborgen pagina (film-k7.html). -->
+<style>
+html,body{margin:0;height:100%;background:#000;cursor:pointer;font-family:system-ui,sans-serif;overflow:hidden}
+#licht{position:fixed;inset:0;background:#ffd08a;opacity:0}
+#t{position:fixed;left:0;right:0;top:42%;text-align:center;color:#555;font-size:28px;line-height:1.5}
+#n{position:fixed;right:18px;bottom:14px;color:#333;font-size:20px}
+</style>
+</head>
+<body>
+<div id="licht"></div>
+<div id="t">Zet het plaatje voor dit scherm.<br>Start het filmen op je gsm.<br>Tik dan hier (of druk op de spatiebalk).</div>
+<div id="n"></div>
+<script>
+var L = document.getElementById('licht'), T = document.getElementById('t'), N = document.getElementById('n'), bezig = false;
+function start() {
+  if (bezig) return; bezig = true; T.style.display = 'none'; L.style.transition = 'none'; L.style.opacity = 0;
+  var e = document.documentElement; if (!document.fullscreenElement && e.requestFullscreen) e.requestFullscreen().catch(function () {});
+  var s = 4; N.textContent = s;                                   // 4 tellen donker (het hoekje toont de tel, heel zwak)
+  var k = setInterval(function () { s--; N.textContent = s > 0 ? s : ''; if (s <= 0) { clearInterval(k); L.style.transition = 'opacity 1.6s ease-in'; L.style.opacity = 1; setTimeout(function () { bezig = false; }, 9000); } }, 1000);
+}
+document.body.onclick = function () { if (!bezig && L.style.opacity == 1) { L.style.transition = 'opacity .4s'; L.style.opacity = 0; T.style.display = ''; return; } start(); };
+document.onkeydown = function (e) { if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); document.body.onclick(); } };
+</script>
+</body>
+</html>
