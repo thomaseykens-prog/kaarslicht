@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Warm licht voor foto's</title>
+<!-- Hulpje voor Thomas (31/12/2026): een scherm als warm wit lichtvlak achter een lithofaan, om foto's te maken. Verborgen pagina (licht-k7.html). -->
+<style>
+html,body{margin:0;height:100%;cursor:pointer;font-family:system-ui,sans-serif}
+#t{position:fixed;left:0;right:0;bottom:18px;text-align:center;color:#0006;font-size:18px;transition:opacity .6s}
+</style>
+</head>
+<body>
+<div id="t">Tik: warmer of kouder · Dubbeltik: volledig scherm · deze tekst verdwijnt vanzelf</div>
+<script>
+var K = ['#ffd9a0', '#ffc77d', '#ffe6c4', '#fff4e6'], i = 0, t = document.getElementById('t'), klok;
+function zet() { document.body.style.background = K[i]; t.style.opacity = 1; clearTimeout(klok); klok = setTimeout(function () { t.style.opacity = 0; }, 2500); }
+document.body.onclick = function () { i = (i + 1) % K.length; zet(); };
+document.body.ondblclick = function () { var e = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (e.requestFullscreen) e.requestFullscreen(); };
+zet();
+</script>
+</body>
+</html>
